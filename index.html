@@ -2622,6 +2622,50 @@ async function _garantirHistCarregado(op){
 // histórico da outra, sem erro nenhum — a entrada simplesmente sumia. Testado sob
 // concorrência real (10 chamadas simultâneas): 10 de 10 sobreviveram com a função nova,
 // contra 2 de 10 com o jeito antigo.
+// Funções atômicas de histórico que não existem no banco ativo (ou sem permissão) — depois da 1ª falha
+// desse tipo, a sessão vai direto pro plano B em vez de tentar a função a cada movimentação.
+const _histRpcIndisponivel={};
+// Chama a função atômica do banco. Devolve {hist} (array gravado), {semLinha:true} (linha ainda não
+// existe) ou {falhou:true}.
+async function _histRpc(fn,id,entrada){
+  if(_histRpcIndisponivel[fn])return{falhou:true};
+  try{
+    const res=await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fn}`,{
+      method:'POST',
+      headers:{'apikey':SUPABASE_KEY,'Authorization':`Bearer ${SUPABASE_KEY}`,'Content-Type':'application/json'},
+      body:JSON.stringify({p_id:id,p_entrada:entrada})
+    });
+    if(!res.ok){
+      const txt=await res.text();
+      // função não existe nesse projeto (PGRST202/404) ou sem permissão (42501/401/403): não insiste
+      if(res.status===404||res.status===401||res.status===403||/PGRST202|42501|42883|Could not find the function/i.test(txt))_histRpcIndisponivel[fn]=true;
+      console.warn(`${fn} falhou:`,res.status,txt);
+      return{falhou:true};
+    }
+    let corpo=null;try{corpo=await res.json();}catch(e){}
+    return Array.isArray(corpo)?{hist:corpo}:{semLinha:true};
+  }catch(e){console.warn(`${fn} falhou:`,e);return{falhou:true};}
+}
+// Plano B quando a função atômica falha: lê o histórico atual da linha, acrescenta a entrada e grava só a
+// coluna hist. Não é atômico (duas gravações no mesmo segundo podem se atropelar), mas ANTES a entrada
+// simplesmente se perdia. Devolve {hist}, {semLinha:true} ou {falhou:true}.
+async function _histAppendDireto(tabela,id,entrada){
+  try{
+    const r=await sbFetch(`${tabela}?id=eq.${encodeURIComponent(id)}&select=hist`);
+    if(!Array.isArray(r))return{falhou:true};
+    if(!r.length)return{semLinha:true};
+    const hist=[...(Array.isArray(r[0].hist)?r[0].hist:[]),entrada].slice(-50);
+    await sbUpdate(tabela,id,{hist});
+    return{hist};
+  }catch(e){console.warn('histórico (plano B) falhou:',tabela,id,e);return{falhou:true};}
+}
+// Grava uma entrada no histórico de qualquer tabela: função atômica → plano B. Avisa na tela se nada deu certo.
+async function _histGravar(fn,tabela,id,entrada){
+  let r=await _histRpc(fn,id,entrada);
+  if(r.falhou)r=await _histAppendDireto(tabela,id,entrada);
+  if(r.falhou)showToast('⚠ Não consegui gravar essa movimentação no histórico — verifique a conexão','err');
+  return r;
+}
 async function addHist(op, txt){
   const entrada={t:ts(),txt};
   if(!supabaseOK){
@@ -2631,51 +2675,26 @@ async function addHist(op, txt){
     if(op.hist.length>50)op.hist=op.hist.slice(-50);
     return;
   }
-  try{
-    const res=await fetch(`${SUPABASE_URL}/rest/v1/rpc/fn_append_hist_operacao`,{
-      method:'POST',
-      headers:{'apikey':SUPABASE_KEY,'Authorization':`Bearer ${SUPABASE_KEY}`,'Content-Type':'application/json'},
-      body:JSON.stringify({p_id:op.id,p_entrada:entrada})
-    });
-    if(!res.ok)throw new Error(await res.text());
-    const novoHist=await res.json();
-    // novoHist vem null se a viagem ainda não existe no banco (criação em andamento,
-    // primeiro save ainda não aconteceu) — nesse caso cai no fallback local, e a entrada
-    // vai junto no INSERT inicial (saveToSupabase inclui hist só na criação).
-    if(Array.isArray(novoHist))op.hist=novoHist;
-    else{await _garantirHistCarregado(op);op.hist.push(entrada);if(op.hist.length>50)op.hist=op.hist.slice(-50);}
-  }catch(e){
-    console.warn('addHist: RPC atômica falhou, usando fallback local:',e);
-    await _garantirHistCarregado(op);
-    op.hist.push(entrada);
-    if(op.hist.length>50)op.hist=op.hist.slice(-50);
-  }
+  const r=await _histGravar('fn_append_hist_operacao',TABELA,op.id,entrada);
+  if(r.hist){op.hist=r.hist;return;}
+  // A viagem ainda não existe no banco (criação em andamento) ou não deu pra gravar: guarda na memória.
+  // Na criação, a entrada vai junto no INSERT (saveToSupabase inclui hist quando a linha não existe).
+  await _garantirHistCarregado(op);
+  op.hist.push(entrada);
+  if(op.hist.length>50)op.hist=op.hist.slice(-50);
 }
 // Mesma lógica de addHist, só que pra CAF — grava direto via fn_append_hist_caf (atômica).
 // Usada só pra CAF já existente (editCAFId); CAF nova ainda não tem linha no banco pra
 // travar, então a primeira entrada vai junto no INSERT normalmente.
 async function addHistCaf(cafId, txt){
   if(!supabaseOK)return; // offline: saveCAF já monta o hist local nesse caso
-  try{
-    const res=await fetch(`${SUPABASE_URL}/rest/v1/rpc/fn_append_hist_caf`,{
-      method:'POST',
-      headers:{'apikey':SUPABASE_KEY,'Authorization':`Bearer ${SUPABASE_KEY}`,'Content-Type':'application/json'},
-      body:JSON.stringify({p_id:cafId,p_entrada:{t:new Date().toISOString(),txt}})
-    });
-    if(!res.ok)throw new Error(await res.text());
-  }catch(e){console.warn('addHistCaf: RPC atômica falhou:',e);}
+  // função atômica → plano B (antes, se a função falhasse, a entrada sumia sem aviso)
+  await _histGravar('fn_append_hist_caf',TABELA_CAF,cafId,{t:new Date().toISOString(),txt});
 }
 // Mesma lógica, pra Retorno de Pallets — grava via fn_append_hist_retorno_pallets.
 async function addHistPallet(palletId, txt){
   if(!supabaseOK)return;
-  try{
-    const res=await fetch(`${SUPABASE_URL}/rest/v1/rpc/fn_append_hist_retorno_pallets`,{
-      method:'POST',
-      headers:{'apikey':SUPABASE_KEY,'Authorization':`Bearer ${SUPABASE_KEY}`,'Content-Type':'application/json'},
-      body:JSON.stringify({p_id:palletId,p_entrada:{t:new Date().toISOString(),txt}})
-    });
-    if(!res.ok)throw new Error(await res.text());
-  }catch(e){console.warn('addHistPallet: RPC atômica falhou:',e);}
+  await _histGravar('fn_append_hist_retorno_pallets',TABELA_PALLETS,palletId,{t:new Date().toISOString(),txt});
 }
 
 // ── Converte Date para YYYY-MM-DD local (evita UTC) ──
@@ -2713,11 +2732,16 @@ function validaPlaca(v){
   if(!p)return true;
   return /^[A-Z]{3}[0-9][A-Z0-9][0-9]{2}$/.test(p);
 }
-const APP_VERSION='v363';
+const APP_VERSION='v364';
 console.info(`TRK PCP 2026 ${APP_VERSION} — Total Express PCP Transferência`);
 
 // ── Changelog para o popup de "Novidades" — adicionar uma linha aqui a cada versão nova ──
 const CHANGELOG={
+  v364:[
+    '🐛 Histórico: viagem criada (formulário, Prog. em Massa, Duplicar, Assistente, declínio) nascia com o histórico vazio — o app achava que era edição porque a viagem já estava na tela antes de salvar. Agora pergunta ao banco se a viagem já existe; "Operação criada", "Criado via Prog. em Massa" etc. voltam a ser gravados.',
+    '🐛 Histórico: se a função do banco que grava o histórico falhar (não existir naquele projeto, sem permissão ou rede), a movimentação era perdida — em viagens, CAFs e Retorno de Pallets. Agora tem plano B: grava direto no histórico da linha, e avisa na tela se nem assim der certo. Se a função não existir no banco ativo, a sessão para de tentar e vai direto no plano B.',
+    '📝 Ocorrências registradas ou removidas no formulário da viagem agora entram no histórico.'
+  ],
   v363:[
     '🚚 Painel de Descarga com visual novo: cabeçalho e menu escuros, resumo geral (em descarga agora, acima de 12h, 16h e 24h), um cartão por FC com as mesmas contagens e a distribuição por tempo (1 segmento = 1 veículo), e tabela com placa, FC, doca, início, tempo decorrido, criticidade e limites excedidos — do maior tempo para o menor, com faixa de alerta para quem passou de 24h.',
     '📐 Regras: só veículos Aguardando Descarga; tempo = agora − chegada no FC; contagens cumulativas (quem passou de 24h também conta em 16h e 12h); criticidade Até 12h · Atenção (>12h) · Alto (>16h) · Crítico (>24h). Resumo, cartões e tabela saem da mesma lista.',
@@ -3396,21 +3420,26 @@ async function saveToSupabase(op){
   // ANTES: cortava sempre pra HH:MM e jogava a data fora — por isso viagens que
   // cruzam a meia-noite (pernoite) "perdiam" a data ao salvar/recarregar.
   const _hh=(v)=>{if(!v)return null;const s=String(v).trim();return s||null;};
-  // hist só entra no row quando a viagem ainda NÃO existe localmente (= é uma criação, vai
-  // virar INSERT). Pra viagem já existente, addHist() grava hist direto no banco de forma
-  // atômica (fn_append_hist_operacao) — incluir hist aqui de novo reintroduziria a mesma
-  // condição de corrida que a função atômica existe pra evitar (sobrescrever com uma cópia
-  // local possivelmente desatualizada).
-  const _ehCriacao=ops.findIndex(o=>o.id===op.id)===-1;
+  // hist só entra no row na CRIAÇÃO (a viagem ainda não existe no banco → INSERT). Pra viagem já
+  // existente, addHist() grava hist direto no banco de forma atômica (fn_append_hist_operacao) —
+  // incluir hist aqui de novo reintroduziria a condição de corrida que a função atômica evita.
+  // Criação é decidida perguntando ao BANCO se a linha existe. ANTES era "não está em ops", mas todo
+  // fluxo de criação (formulário, Prog. em Massa, Duplicar, Assistente, declínio) põe a viagem em ops
+  // ANTES de salvar — então o histórico inicial ("Operação criada" etc.) nunca era gravado.
+  // A mesma consulta serve para o lock otimista logo abaixo (não custa uma chamada a mais).
+  let _noBanco;
+  try{const ck=await sbFetch(`${TABELA}?id=eq.${encodeURIComponent(op.id)}&select=updated_at,updated_by`);_noBanco=Array.isArray(ck)?(ck[0]||null):undefined;}
+  catch(e){_noBanco=undefined;} // consulta falhou: não sabe — trata como edição (não sobrescreve hist)
+  const _ehCriacao=_noBanco===null;
   const row={id:op.id,data_prog:op.dataProg||null,data_op:op.dataOp||null,rota:op.rota||null,tipo_carga:op.tipoCarga||null,tipologia:op.tipologia||null,transportadora:op.transp||null,motorista:op.mot||null,placa:op.placa||null,placa_carreta:op.placaCarreta||null,sm:op.sm||null,tms:op.tms||null,isa:op.isa||null,plan_apres:op.planApres||null,plan_saida:op.planSaida||null,plan_cheg_fc:op.planChegFC||null,real_apres:_hh(op.realApres),real_saida:_hh(op.realSaida),real_cheg_fc:_hh(op.realChegFC),real_descarga:_hh(op.realDescarga),status:op.status||null,obs:op.obs||null,doca:op.doca||null,cafs:op.cafs||[],updated_by:op.updatedBy||null,updated_at:now,motivo_atraso_saida:op.motivoAtrasoSaida||null,motivo_atraso_chegada:op.motivoAtrasoChegada||null,motorista_usou_app:op.motoristaUsouApp||null,justificativa_atraso_descarga:op.justificativaAtrasoDescarga||null,justificativa_atraso_por:op.justificativaAtrasoPor||null,justificativa_atraso_em:op.justificativaAtrasoEm||null,gerar_retorno_pallets:!!op.gerarRetornoPallets,retorno_pallets_id:op.retornoPalletsId||null};
   if(_ehCriacao)row.hist=op.hist||[];
   // Adiciona ocorr só se a coluna já existir no banco (evita erro PGRST204)
   if(_hasOcorrCol)row.ocorr=op.ocorr||[];
   try{
     // Lock otimista: verifica se OUTRO usuário alterou desde a última leitura
-    if(op.updatedAt){
-      const check=await sbFetch(`${TABELA}?id=eq.${encodeURIComponent(op.id)}&select=updated_at,updated_by`);
-      if(check&&check[0]&&check[0].updated_at&&check[0].updated_at>op.updatedAt){
+    if(op.updatedAt&&_noBanco){
+      const check=[_noBanco];
+      if(check[0].updated_at&&check[0].updated_at>op.updatedAt){
         const quem=check[0].updated_by||'outro usuário';
         // Ignora se foi o próprio usuário (sync ou outra aba)
         if(quem!==currentUser?.nome&&quem!==currentUser?.user){
@@ -6718,6 +6747,11 @@ async function saveCard(){
     if(document.getElementById('fMotivoSaida'))upd('motivoAtrasoSaida',g('fMotivoSaida'));
     if(document.getElementById('fMotivoChegada'))upd('motivoAtrasoChegada',g('fMotivoChegada'));
     if(document.getElementById('fMotoristaApp'))upd('motoristaUsouApp',g('fMotoristaApp'));
+    // Ocorrências adicionadas/removidas também entram no histórico (antes a lista era trocada sem registro)
+    const _chaveOc=o=>JSON.stringify([o.tipo,o.desc,o.ts]);
+    const _ocAntes=new Set((op.ocorr||[]).map(_chaveOc)),_ocDepois=new Set((_ocorrBuf||[]).map(_chaveOc));
+    (_ocorrBuf||[]).filter(o=>!_ocAntes.has(_chaveOc(o))).forEach(o=>ch.push(`ocorrência registrada: ${o.tipo}${o.desc?' — '+o.desc:''}`));
+    (op.ocorr||[]).filter(o=>!_ocDepois.has(_chaveOc(o))).forEach(o=>ch.push(`ocorrência removida: ${o.tipo}${o.desc?' — '+o.desc:''}`));
     op.cafs=cafs;op.ocorr=_ocorrBuf||[];op.updatedAt=new Date().toISOString();op.updatedBy=who;
     if(ch.length){await addHist(op,`[${who}] `+ch.join('; '));addActivityLog(`${esc(op.id)} editado por ${who}`);}
     await saveOp(op);
