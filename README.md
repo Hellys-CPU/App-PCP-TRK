@@ -276,7 +276,7 @@ O app conhece dois projetos Supabase, **A** e **B**, definidos em `PROJETOS_SUPA
 
 1. Commit na branch `main`. A Cloudflare Pages publica sozinha.
 2. **Confira o número da versão** no badge vermelho ao lado do título. Se não bateu, o deploy não pegou (cache, erro de commit etc.). O app também confere a versão publicada a cada 3 minutos e avisa quem está com a versão antiga.
-3. Toda migration SQL deve rodar **nos dois projetos (A e B)**.
+3. Toda migration SQL deve rodar **nos dois projetos (A e B)**. Os scripts ficam na pasta `sql/` (ex.: `sql/v365_baixa_embarque_e_historico.sql`), e podem ser rodados mais de uma vez.
 4. Configuração na Cloudflare Pages (Settings → Functions / Environment variables):
 
 | Nome | Tipo | Para quê |
