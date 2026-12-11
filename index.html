@@ -1184,6 +1184,86 @@ body.dark .pdx-res{border:1px solid var(--bd);}
   .pdx-t td:nth-child(7){grid-area:lim;justify-self:end;}
   .pdx-tab-foot{padding:14px 16px;}
 }
+/* Baixa do embarque (rotas PCP) */
+.bxe{border:1.5px solid var(--bd);border-radius:var(--rs);padding:12px 14px;margin:10px 0;background:var(--bg2);font-size:.76rem;}
+.bxe-tit{font-weight:700;color:var(--gray3);margin-bottom:6px;}
+.bxe p{color:var(--t2);line-height:1.5;}
+.bxe code{display:block;margin-top:6px;background:var(--bg3);border-radius:6px;padding:6px 8px;font-family:var(--font-mono);font-size:.7rem;user-select:all;white-space:pre-wrap;}
+.bxe-st{margin-bottom:6px;}
+.bxe-pill{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:.74rem;padding:3px 9px;border-radius:999px;background:var(--bg3);color:var(--t2);}
+.bxe-pill::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;}
+.bxe-auto .bxe-pill,.bxe-cronok .bxe-pill,.bxe-manual .bxe-pill{background:var(--green2);color:var(--green);}
+.bxe-aguarda .bxe-pill{background:var(--yellow2);color:var(--yellow);}
+.bxe-conferir .bxe-pill,.bxe-manualpend .bxe-pill{background:var(--red3);color:var(--red);}
+.bxe-conferir,.bxe-manualpend{border-color:var(--red);}
+.bxe-aviso{border-style:dashed;}
+.bxe-l{color:var(--t2);margin:2px 0;}
+.bxe-l b{color:var(--text);}
+.bxe-acoes{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;}
+.bxe-q{flex-basis:100%;color:var(--text);font-weight:600;}
+.bxe-bt{border:1.5px solid var(--bd);background:var(--bg3);color:var(--text);border-radius:8px;padding:8px 12px;font:inherit;font-size:.74rem;font-weight:700;cursor:pointer;min-height:38px;}
+.bxe-bt.ok{border-color:var(--green);color:var(--green);}
+.bxe-bt.al{border-color:#d97706;color:#d97706;}
+.bxe-bt.cr{border-color:var(--red);color:var(--red);}
+.bxe-desf{margin-left:auto;background:none;border:none;color:var(--t2);font:inherit;font-size:.7rem;text-decoration:underline;cursor:pointer;}
+.ab.ab-bxe{background:var(--yellow2);color:var(--yellow);}
+.ab.ab-bxe.cr{background:var(--red3);color:var(--red);}
+.ab.ab-bxe.ok{background:var(--green2);color:var(--green);}
+.bxe-faixa{background:rgba(217,119,6,.08);border-bottom-color:rgba(217,119,6,.35);}
+.bxe-faixa .adq-head{color:#b45309;}
+.bxe-faixa.cr{background:var(--red3);border-bottom-color:var(--red);}
+.bxe-faixa.cr .adq-head{color:var(--red);}
+body.dark .bxe-faixa .adq-head{color:#e3b341;}
+body.dark .bxe-faixa.cr .adq-head{color:var(--red);}
+/* Aba Embarques PCP (usa os componentes do Painel de Descarga) */
+.pdx.pcpx{min-height:auto;}
+.pcpx-filtros{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;max-width:640px;}
+.pcpx-filtros select{height:34px;background:var(--bg3);border:none;border-radius:var(--rs);color:var(--text);font:inherit;font-size:.76rem;padding:0 10px;}
+.pcpx-filtros .pdx-busca input{width:190px;}
+.pdx-res.pcpx-res{grid-template-columns:1.1fr repeat(5,1fr);}
+.pcpx-res .pdx-res-m b.ok{color:#56d364;}
+.pcpx-aviso{padding:12px 16px;margin-bottom:16px;font-size:.76rem;color:var(--t2);}
+.pcpx-aviso code{display:block;margin-top:6px;font-family:var(--font-mono);font-size:.7rem;background:var(--bg3);padding:6px 8px;border-radius:6px;user-select:all;}
+.pcpx-pend{border-color:var(--red);padding:14px 16px;margin-bottom:20px;}
+.pcpx-pend-h{font-weight:700;font-size:.84rem;color:var(--red);margin-bottom:8px;}
+.pcpx-pend-h small{font-weight:400;color:var(--t2);margin-left:6px;}
+.pcpx-pend-i{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--pdx-linha);font-size:.76rem;cursor:pointer;}
+.pcpx-pend-i:first-of-type{border-top:none;}
+.pcpx-pend-i>span:nth-child(2){color:var(--t2);}
+.pcpx-pill{display:inline-flex;align-items:center;gap:6px;font-size:.7rem;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--bg3);color:var(--t2);white-space:nowrap;}
+.pcpx-pill::before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor;}
+.pcpx-pill.ok{background:var(--green2);color:var(--green);}
+.pcpx-pill.at{background:var(--yellow2);color:var(--yellow);}
+.pcpx-pill.cr{background:var(--red3);color:var(--red);}
+.pcpx-acoes{display:inline-flex;align-items:center;gap:6px;margin-left:8px;}
+.pcpx-acoes span{font-size:.68rem;color:var(--t2);}
+.pcpx-bt{border:1.5px solid var(--bd);background:var(--bg2);color:var(--text);border-radius:6px;padding:4px 9px;font:inherit;font-size:.7rem;font-weight:700;cursor:pointer;min-height:28px;}
+.pcpx-bt.ok{border-color:var(--green);color:var(--green);}.pcpx-bt.al{border-color:#d97706;color:#d97706;}.pcpx-bt.cr{border-color:var(--red);color:var(--red);}
+.pcpx-sub{display:block;font-size:.68rem;color:var(--t2);margin-top:3px;font-family:'IBM Plex Sans',sans-serif;}
+.pcpx-plan{color:var(--t3);font-size:.72rem;}
+.pcpx-d{font-size:.68rem;font-weight:700;}
+.pcpx-d.ok{color:var(--green);}.pcpx-d.warn{color:#d97706;}.pcpx-d.late{color:var(--red);}
+.pcpx-passos{display:flex;gap:4px;}
+.pcpx-passos i{width:16px;height:6px;border-radius:3px;background:var(--bg4);}
+.pcpx-passos i.feito{background:var(--green);}
+.pcpx-passos i.atual{background:#d97706;}
+.pcpx-passos i.alerta{background:var(--red);}
+.pcpx-t td{white-space:nowrap;}
+@media(max-width:1100px){.pdx-res.pcpx-res{grid-template-columns:repeat(3,1fr);}.pcpx-res .pdx-res-id{grid-column:1/-1;}.pdx-res.pcpx-res>div+div{border-left:none;}.pcpx-filtros{justify-content:flex-start;max-width:none;}.pcpx .pdx-head{flex-direction:column;}}
+@media(max-width:700px){
+  .pdx-res.pcpx-res{grid-template-columns:1fr 1fr;}
+  .pcpx-filtros select,.pcpx-filtros .pdx-busca{flex:1 1 45%;min-width:0;}
+  .pcpx-filtros .pdx-busca input{width:100%;min-width:0;}
+  /* cada viagem vira um cartão: rótulo à esquerda, valor à direita (desfaz a grade do Painel de Descarga) */
+  .pcpx-t tr{display:block!important;padding:12px 16px!important;}
+  .pcpx-t td{display:flex!important;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 10px;grid-area:auto!important;white-space:normal!important;padding:4px 0!important;text-align:right;}
+  .pcpx-t td::before{content:attr(data-l)!important;display:inline!important;font-family:'IBM Plex Sans',sans-serif;font-size:.66rem;color:var(--t2);text-align:left;}
+  .pcpx-t td:first-child{display:block!important;text-align:left;padding-bottom:6px!important;}
+  .pcpx-t td:first-child::before{display:none!important;}
+  .pcpx-t td .pcpx-sub{margin-top:0;}
+  .pcpx-acoes{margin:4px 0 0;flex-wrap:wrap;justify-content:flex-end;}
+  .pcpx-pend-i .pcpx-acoes{margin-left:0;}
+}
 </style>
 </head>
 <body>
@@ -1238,6 +1318,7 @@ body.dark .pdx-res{border:1px solid var(--bd);}
         <button class="tab" id="tb-analise" onclick="setView('analise');closeAllTabDrops()">📈 Análise</button>
         <button class="tab" id="tb-reportpcp" onclick="setView('reportpcp');closeAllTabDrops()">📋 Report PCP</button>
         <button class="tab" id="tb-descarga" onclick="setView('descarga');closeAllTabDrops()">🚚 Painel de Descarga</button>
+        <button class="tab" id="tb-embarque" onclick="setView('embarque');closeAllTabDrops()">📦 Embarques PCP</button>
       </div>
     </div>
     <div class="tab-drop" id="dropTV">
@@ -1291,6 +1372,7 @@ body.dark .pdx-res{border:1px solid var(--bd);}
 <!-- PAINEL -->
 <div class="view active" id="view-painel">
   <div id="alertasDados"></div>
+  <div id="alertasBaixaEmb"></div>
   <div class="kpi-bar" id="kpiBar"></div>
   <div class="toolbar">
     <input id="sQ" placeholder="🔍 VG, ID, placa, motorista, SM..."/>
@@ -1980,6 +2062,11 @@ body.dark .pdx-res{border:1px solid var(--bd);}
 </div>
 
 <!-- PAINEL DE DESCARGA -->
+<!-- EMBARQUES PCP (teste de embarque) -->
+<div class="view" id="view-embarque">
+  <div id="pcpxBody"></div>
+</div>
+
 <div class="view" id="view-descarga">
   <div id="pdViewBody"></div>
 </div>
@@ -2278,6 +2365,7 @@ body.dark .pdx-res{border:1px solid var(--bd);}
     <button class="mnav-btn" id="mn-analise" onclick="setView('analise')"><span class="mni">📈</span>Análise</button>
     <button class="mnav-btn" id="mn-reportpcp" onclick="setView('reportpcp')"><span class="mni">📋</span>Report PCP</button>
     <button class="mnav-btn" id="mn-descarga" onclick="setView('descarga')"><span class="mni">🚚</span>Descarga</button>
+    <button class="mnav-btn" id="mn-embarque" onclick="setView('embarque')"><span class="mni">📦</span>Embarques PCP</button>
     <button class="mnav-btn" id="mn-tv" onclick="setView('tv')"><span class="mni">📺</span>TV</button>
     <button class="mnav-btn" id="mn-tv-yard" onclick="setView('tv-yard')"><span class="mni">🏭</span>TV Yard</button>
     <button class="mnav-btn" id="mn-admin" onclick="setView('admin')" style="display:none"><span class="mni">⚙️</span>Admin</button>
@@ -2496,25 +2584,25 @@ body.dark .pdx-res{border:1px solid var(--bd);}
 
 // ═══ PERMISSÕES POR PERFIL ═══
 const PERMS_BASE = {
-  admin:          {viagem_criar:1,viagem_editar:1,viagem_status:1,viagem_deletar:1,doca_atrelar:1,caf_criar:1,caf_editar:1,caf_status_full:1,caf_deletar:1,caf_rua:1,caf_editar_num:1,importar:1,exportar:1,admin:1,pptx:1,pallet_gerir:1,pallet_deletar:1,pallet_inventario:1,pallet_horarios:1,pallet_auditoria:1,insumo_gerir:1,insumo_credito_debito:1,veiculos_gerir:1,esteira_gerir:1,assistente_ia:0},
-  supervisor:     {viagem_criar:1,viagem_editar:1,viagem_status:1,viagem_deletar:1,doca_atrelar:1,caf_criar:1,caf_editar:1,caf_status_full:1,caf_deletar:1,caf_rua:1,caf_editar_num:1,importar:1,exportar:1,admin:1,pptx:0,pallet_gerir:1,pallet_deletar:1,pallet_inventario:1,pallet_horarios:1,pallet_auditoria:1,insumo_gerir:1,insumo_credito_debito:0,veiculos_gerir:1,esteira_gerir:1,assistente_ia:0},
-  torre_controle: {viagem_criar:1,viagem_editar:1,viagem_status:1,viagem_deletar:0,doca_atrelar:1,caf_criar:0,caf_editar:0,caf_status_full:0,caf_deletar:0,caf_rua:0,caf_editar_num:0,importar:0,exportar:0,admin:0,pptx:0,pallet_gerir:1,pallet_deletar:0,pallet_inventario:0,pallet_horarios:1,pallet_auditoria:0,insumo_gerir:0,insumo_credito_debito:0,veiculos_gerir:1,esteira_gerir:0,assistente_ia:0},
-  doca:           {viagem_criar:0,viagem_editar:0,viagem_status:0,viagem_deletar:0,doca_atrelar:1,caf_criar:0,caf_editar:0,caf_status_full:0,caf_deletar:0,caf_rua:0,caf_editar_num:0,importar:0,exportar:0,admin:0,pptx:0,pallet_gerir:1,pallet_deletar:0,pallet_inventario:0,pallet_horarios:0,pallet_auditoria:1,insumo_gerir:0,insumo_credito_debito:0,veiculos_gerir:0,esteira_gerir:0,assistente_ia:0},
-  operador_caf:   {viagem_criar:0,viagem_editar:0,viagem_status:0,viagem_deletar:0,doca_atrelar:0,caf_criar:1,caf_editar:1,caf_status_full:0,caf_deletar:0,caf_rua:1,caf_editar_num:0,importar:0,exportar:0,admin:0,pptx:0,pallet_gerir:0,pallet_deletar:0,pallet_inventario:0,pallet_horarios:0,pallet_auditoria:0,insumo_gerir:0,insumo_credito_debito:0,veiculos_gerir:0,esteira_gerir:0,assistente_ia:0},
-  visualizador:   {viagem_criar:0,viagem_editar:0,viagem_status:0,viagem_deletar:0,doca_atrelar:0,caf_criar:0,caf_editar:0,caf_status_full:0,caf_deletar:0,caf_rua:0,caf_editar_num:0,importar:0,exportar:0,admin:0,pptx:0,pallet_gerir:0,pallet_deletar:0,pallet_inventario:0,pallet_horarios:0,pallet_auditoria:0,insumo_gerir:0,insumo_credito_debito:0,veiculos_gerir:0,esteira_gerir:0,assistente_ia:0},
-  lideranca:      {viagem_criar:0,viagem_editar:0,viagem_status:0,viagem_deletar:0,doca_atrelar:0,caf_criar:0,caf_editar:0,caf_status_full:0,caf_deletar:0,caf_rua:0,caf_editar_num:0,importar:0,exportar:0,admin:0,pptx:0,pallet_gerir:0,pallet_deletar:0,pallet_inventario:0,pallet_horarios:0,pallet_auditoria:0,insumo_gerir:1,insumo_credito_debito:1,veiculos_gerir:0,esteira_gerir:1,assistente_ia:0},
-  tv_publica:     {viagem_criar:0,viagem_editar:0,viagem_status:0,viagem_deletar:0,doca_atrelar:0,caf_criar:0,caf_editar:0,caf_status_full:0,caf_deletar:0,caf_rua:0,caf_editar_num:0,importar:0,exportar:0,admin:0,pptx:0,pallet_gerir:0,pallet_deletar:0,pallet_inventario:0,pallet_horarios:0,pallet_auditoria:0,insumo_gerir:0,insumo_credito_debito:0,veiculos_gerir:0,esteira_gerir:0,assistente_ia:0},
-  fiscal_patio:   {viagem_criar:0,viagem_editar:0,viagem_status:0,viagem_deletar:0,doca_atrelar:1,caf_criar:0,caf_editar:0,caf_status_full:0,caf_deletar:0,caf_rua:0,caf_editar_num:0,importar:0,exportar:0,admin:0,pptx:0,pallet_gerir:0,pallet_deletar:0,pallet_inventario:0,pallet_horarios:0,pallet_auditoria:0,insumo_gerir:0,insumo_credito_debito:0,veiculos_gerir:0,esteira_gerir:0,assistente_ia:0},
-  cliente_amazon: {viagem_criar:0,viagem_editar:0,viagem_status:0,viagem_deletar:0,doca_atrelar:0,caf_criar:0,caf_editar:0,caf_status_full:0,caf_deletar:0,caf_rua:0,caf_editar_num:0,importar:0,exportar:0,admin:0,pptx:0,pallet_gerir:0,pallet_deletar:0,pallet_inventario:0,pallet_horarios:0,pallet_auditoria:0,insumo_gerir:0,insumo_credito_debito:0,veiculos_gerir:0,esteira_gerir:0,assistente_ia:0},
+  admin:          {viagem_criar:1,viagem_editar:1,viagem_status:1,viagem_deletar:1,doca_atrelar:1,caf_criar:1,caf_editar:1,caf_status_full:1,caf_deletar:1,caf_rua:1,caf_editar_num:1,importar:1,exportar:1,admin:1,pptx:1,pallet_gerir:1,pallet_deletar:1,pallet_inventario:1,pallet_horarios:1,pallet_auditoria:1,insumo_gerir:1,insumo_credito_debito:1,veiculos_gerir:1,esteira_gerir:1,assistente_ia:0,baixa_embarque:1},
+  supervisor:     {viagem_criar:1,viagem_editar:1,viagem_status:1,viagem_deletar:1,doca_atrelar:1,caf_criar:1,caf_editar:1,caf_status_full:1,caf_deletar:1,caf_rua:1,caf_editar_num:1,importar:1,exportar:1,admin:1,pptx:0,pallet_gerir:1,pallet_deletar:1,pallet_inventario:1,pallet_horarios:1,pallet_auditoria:1,insumo_gerir:1,insumo_credito_debito:0,veiculos_gerir:1,esteira_gerir:1,assistente_ia:0,baixa_embarque:1},
+  torre_controle: {viagem_criar:1,viagem_editar:1,viagem_status:1,viagem_deletar:0,doca_atrelar:1,caf_criar:0,caf_editar:0,caf_status_full:0,caf_deletar:0,caf_rua:0,caf_editar_num:0,importar:0,exportar:0,admin:0,pptx:0,pallet_gerir:1,pallet_deletar:0,pallet_inventario:0,pallet_horarios:1,pallet_auditoria:0,insumo_gerir:0,insumo_credito_debito:0,veiculos_gerir:1,esteira_gerir:0,assistente_ia:0,baixa_embarque:1},
+  doca:           {viagem_criar:0,viagem_editar:0,viagem_status:0,viagem_deletar:0,doca_atrelar:1,caf_criar:0,caf_editar:0,caf_status_full:0,caf_deletar:0,caf_rua:0,caf_editar_num:0,importar:0,exportar:0,admin:0,pptx:0,pallet_gerir:1,pallet_deletar:0,pallet_inventario:0,pallet_horarios:0,pallet_auditoria:1,insumo_gerir:0,insumo_credito_debito:0,veiculos_gerir:0,esteira_gerir:0,assistente_ia:0,baixa_embarque:0},
+  operador_caf:   {viagem_criar:0,viagem_editar:0,viagem_status:0,viagem_deletar:0,doca_atrelar:0,caf_criar:1,caf_editar:1,caf_status_full:0,caf_deletar:0,caf_rua:1,caf_editar_num:0,importar:0,exportar:0,admin:0,pptx:0,pallet_gerir:0,pallet_deletar:0,pallet_inventario:0,pallet_horarios:0,pallet_auditoria:0,insumo_gerir:0,insumo_credito_debito:0,veiculos_gerir:0,esteira_gerir:0,assistente_ia:0,baixa_embarque:0},
+  visualizador:   {viagem_criar:0,viagem_editar:0,viagem_status:0,viagem_deletar:0,doca_atrelar:0,caf_criar:0,caf_editar:0,caf_status_full:0,caf_deletar:0,caf_rua:0,caf_editar_num:0,importar:0,exportar:0,admin:0,pptx:0,pallet_gerir:0,pallet_deletar:0,pallet_inventario:0,pallet_horarios:0,pallet_auditoria:0,insumo_gerir:0,insumo_credito_debito:0,veiculos_gerir:0,esteira_gerir:0,assistente_ia:0,baixa_embarque:0},
+  lideranca:      {viagem_criar:0,viagem_editar:0,viagem_status:0,viagem_deletar:0,doca_atrelar:0,caf_criar:0,caf_editar:0,caf_status_full:0,caf_deletar:0,caf_rua:0,caf_editar_num:0,importar:0,exportar:0,admin:0,pptx:0,pallet_gerir:0,pallet_deletar:0,pallet_inventario:0,pallet_horarios:0,pallet_auditoria:0,insumo_gerir:1,insumo_credito_debito:1,veiculos_gerir:0,esteira_gerir:1,assistente_ia:0,baixa_embarque:0},
+  tv_publica:     {viagem_criar:0,viagem_editar:0,viagem_status:0,viagem_deletar:0,doca_atrelar:0,caf_criar:0,caf_editar:0,caf_status_full:0,caf_deletar:0,caf_rua:0,caf_editar_num:0,importar:0,exportar:0,admin:0,pptx:0,pallet_gerir:0,pallet_deletar:0,pallet_inventario:0,pallet_horarios:0,pallet_auditoria:0,insumo_gerir:0,insumo_credito_debito:0,veiculos_gerir:0,esteira_gerir:0,assistente_ia:0,baixa_embarque:0},
+  fiscal_patio:   {viagem_criar:0,viagem_editar:0,viagem_status:0,viagem_deletar:0,doca_atrelar:1,caf_criar:0,caf_editar:0,caf_status_full:0,caf_deletar:0,caf_rua:0,caf_editar_num:0,importar:0,exportar:0,admin:0,pptx:0,pallet_gerir:0,pallet_deletar:0,pallet_inventario:0,pallet_horarios:0,pallet_auditoria:0,insumo_gerir:0,insumo_credito_debito:0,veiculos_gerir:0,esteira_gerir:0,assistente_ia:0,baixa_embarque:0},
+  cliente_amazon: {viagem_criar:0,viagem_editar:0,viagem_status:0,viagem_deletar:0,doca_atrelar:0,caf_criar:0,caf_editar:0,caf_status_full:0,caf_deletar:0,caf_rua:0,caf_editar_num:0,importar:0,exportar:0,admin:0,pptx:0,pallet_gerir:0,pallet_deletar:0,pallet_inventario:0,pallet_horarios:0,pallet_auditoria:0,insumo_gerir:0,insumo_credito_debito:0,veiculos_gerir:0,esteira_gerir:0,assistente_ia:0,baixa_embarque:0},
 };
 
 const ABAS_BASE = {
-  admin:['painel','lista','prog','massa','fup','amazon','caf','pallets','insumos','veiculos','analise','reportpcp','descarga','tv','tv-yard','admin'],
-  supervisor:['painel','lista','prog','massa','fup','amazon','caf','pallets','insumos','veiculos','analise','reportpcp','descarga','tv','tv-yard','admin'],
-  torre_controle:['painel','lista','prog','massa','fup','amazon','caf','pallets','veiculos','analise','reportpcp','descarga','tv','tv-yard'],
+  admin:['painel','lista','prog','massa','fup','amazon','caf','pallets','insumos','veiculos','analise','reportpcp','descarga','embarque','tv','tv-yard','admin'],
+  supervisor:['painel','lista','prog','massa','fup','amazon','caf','pallets','insumos','veiculos','analise','reportpcp','descarga','embarque','tv','tv-yard','admin'],
+  torre_controle:['painel','lista','prog','massa','fup','amazon','caf','pallets','veiculos','analise','reportpcp','descarga','embarque','tv','tv-yard'],
   doca:['painel','lista','prog','pallets','descarga','tv','tv-yard'],
   operador_caf:['painel','lista','caf'],
-  visualizador:['painel','lista','fup','amazon','caf','analise','descarga','tv','tv-yard'],
+  visualizador:['painel','lista','fup','amazon','caf','analise','descarga','embarque','tv','tv-yard'],
   lideranca:['painel','insumos','reportpcp','descarga','tv','tv-yard'],
   tv_publica:['tv','tv-yard'],
   fiscal_patio:['painel','lista','prog'],
@@ -2540,12 +2628,13 @@ const TODAS_PERMS = [
   {key:'veiculos_gerir',label:'Cadastro de Veículos: criar/editar/excluir'},
   {key:'esteira_gerir',label:'Esteiras: atribuir colaborador por esteira'},
   {key:'assistente_ia',label:'🤖 Aurora (Assistente IA): acesso ao balão de perguntas/criação de viagem'},
+  {key:'baixa_embarque',label:'📦 Baixa do embarque (rotas PCP): marcar macro de baú, conferir o CRON 23h50 e baixa manual'},
 ];
 
 const TODAS_ABAS = [
   {key:'painel',label:'Painel'},{key:'lista',label:'Lista'},{key:'prog',label:'Gestão de Doca'},
   {key:'massa',label:'Em Massa'},{key:'fup',label:'FUP FC'},{key:'amazon',label:'FUP Amazon'},
-  {key:'caf',label:'CAFs'},{key:'pallets',label:'Retorno de Pallets'},{key:'insumos',label:'Insumos HUB'},{key:'veiculos',label:'Cadastro de Veículos'},{key:'analise',label:'Análise'},{key:'reportpcp',label:'Report PCP'},{key:'descarga',label:'Painel de Descarga'},{key:'tv',label:'TV'},
+  {key:'caf',label:'CAFs'},{key:'pallets',label:'Retorno de Pallets'},{key:'insumos',label:'Insumos HUB'},{key:'veiculos',label:'Cadastro de Veículos'},{key:'analise',label:'Análise'},{key:'reportpcp',label:'Report PCP'},{key:'descarga',label:'Painel de Descarga'},{key:'embarque',label:'Embarques PCP'},{key:'tv',label:'TV'},
   {key:'tv-yard',label:'TV Yard'},{key:'admin',label:'Admin'},
 ];
 
@@ -2732,11 +2821,19 @@ function validaPlaca(v){
   if(!p)return true;
   return /^[A-Z]{3}[0-9][A-Z0-9][0-9]{2}$/.test(p);
 }
-const APP_VERSION='v364';
+const APP_VERSION='v365';
 console.info(`TRK PCP 2026 ${APP_VERSION} — Total Express PCP Transferência`);
 
 // ── Changelog para o popup de "Novidades" — adicionar uma linha aqui a cada versão nova ──
 const CHANGELOG={
+  v365:[
+    '📦 Rotas PCP (teste de embarque): nova etapa "Baixa do embarque (AWBs)" na viagem — no lugar da baixa de cada CAF, a baixa é do embarque. A partir da chegada no cliente: "a macro de abertura de baú foi processada?" Sim → baixa automática. Não → fica para o CRON das 23h50 e, depois dele, alguém confere se o CRON baixou: baixou → concluído; não baixou → baixa manual pendente → "baixa manual feita". Tudo vai para o histórico, com "desfazer".',
+    '🚦 Faixa no topo do Painel: embarques PCP com o CRON a conferir ou baixa manual pendente (até alguém resolver, de qualquer dia) e sem verificação da macro de baú (de hoje a partir das 20h, mesmo SLA da CAF; de dias anteriores sempre). Selo no cartão de cada embarque PCP.',
+    '📦 Aba nova "Embarques PCP" (Relatórios → Embarques PCP; no celular, na bolha ⋯): acompanhamento só das viagens PCP. Resumo do período (em trânsito, no cliente, encerrados, % de baixa automática, pendências), quadro de pendências de baixa de qualquer dia com os botões ali mesmo, e a lista das viagens com as 5 etapas (programado → embarque fechado → no cliente → encerrado → baixa), horário real com a diferença para o planejado e tempo no cliente. Filtros: período (hoje, ontem, 7, 30 e 90 dias), FC, transportadora e busca por placa/motorista/código. Liberada para admin, supervisor, torre e visualizador.',
+    '📊 Análise → Operação & Frota: "Teste de embarque (rotas PCP) — baixa das AWBs" por transportadora (automática, via CRON, manual, pendente, sem verificação).',
+    '🔐 Permissão nova "Baixa do embarque (PCP)": ligada para admin, supervisor e torre; dá para liberar para outros usuários no Admin.',
+    '⚙️ Precisa de uma coluna nova no banco (projetos A e B): alter table public.operacoes add column if not exists baixa_embarque jsonb; — até lá, a viagem mostra esse aviso. Egress: a coluna não entra na carga geral, só as viagens PCP buscam (+0,2% na carga).'
+  ],
   v364:[
     '🐛 Histórico: viagem criada (formulário, Prog. em Massa, Duplicar, Assistente, declínio) nascia com o histórico vazio — o app achava que era edição porque a viagem já estava na tela antes de salvar. Agora pergunta ao banco se a viagem já existe; "Operação criada", "Criado via Prog. em Massa" etc. voltam a ser gravados.',
     '🐛 Histórico: se a função do banco que grava o histórico falhar (não existir naquele projeto, sem permissão ou rede), a movimentação era perdida — em viagens, CAFs e Retorno de Pallets. Agora tem plano B: grava direto no histórico da linha, e avisa na tela se nem assim der certo. Se a função não existir no banco ativo, a sessão para de tentar e vai direto no plano B.',
@@ -3283,6 +3380,7 @@ function _opDoBanco(r){
     ocorr:r.ocorr||[],
     cafs:r.cafs||[],
     hist:null,
+    baixaEmb:r.baixa_embarque===undefined?undefined:(r.baixa_embarque||null), // só vem quando pedida (rotas PCP)
     updatedAt:r.updated_at||'',
     updatedBy:r.updated_by||'',
     motivoAtrasoSaida:r.motivo_atraso_saida||'',
@@ -3309,7 +3407,8 @@ async function loadFromSupabase(forceFullLoad=false){
       // ── SYNC DELTA: busca só o que mudou desde o último sync ──
       // Payload mínimo: ~1-5 KB vs ~1 MB do full load
       const since=new Date(_lastSyncAt-30000).toISOString(); // -30s de margem (tolera clock drift entre PCs)
-      const changed=await sbFetch(`${TABELA}?updated_at=gte.${encodeURIComponent(since)}&order=updated_at.asc&limit=500&select=${COLS_OP_SEM_HIST}`);
+      // baixa_embarque só vem nas viagens que mudaram (null nas não-PCP = poucos bytes) e só se a coluna existir
+      const changed=await sbFetch(`${TABELA}?updated_at=gte.${encodeURIComponent(since)}&order=updated_at.asc&limit=500&select=${COLS_OP_SEM_HIST}${_colBaixaEmb?',baixa_embarque':''}`);
       if(!Array.isArray(changed)||changed.length===0){
         _lastSyncAt=Date.now();
         return false; // nada mudou
@@ -3322,7 +3421,7 @@ async function loadFromSupabase(forceFullLoad=false){
         const mapped=mapOp(r);
         // Preserva o hist já carregado em memória (se essa viagem já teve o modal aberto
         // nesta sessão) — senão o sync delta reverteria pro sentinela "não carregado".
-        if(idx>=0){if(ops[idx].hist!==null)mapped.hist=ops[idx].hist;ops[idx]=mapped;}else{ops.push(mapped);}
+        if(idx>=0){if(ops[idx].hist!==null)mapped.hist=ops[idx].hist;if(mapped.baixaEmb===undefined)mapped.baixaEmb=ops[idx].baixaEmb;ops[idx]=mapped;}else{ops.push(mapped);}
         changed_count++;
       });
       // Verifica deleções (registros que sumiram) — só a cada 15 min
@@ -3348,6 +3447,7 @@ async function loadFromSupabase(forceFullLoad=false){
     const data=allData;
     if(Array.isArray(data)){
       ops=data.map(_opDoBanco);
+      await _carregarBaixasPCP(); // baixa do embarque só das viagens PCP (fora da carga geral = egress mínimo)
       const mx=ops.reduce((m,o)=>{const n=parseInt((o.id||'').replace('OP-',''));return isNaN(n)?m:Math.max(m,n);},seq);
       if(mx>seq)seq=mx;
       _lastSyncAt=Date.now();
@@ -3557,7 +3657,7 @@ async function renderOnlineFromDB(){
   }catch(e){renderOnlineLocal();}
 }
 // Nome amigável de cada aba — aparece em "Online agora" (em qual tela cada pessoa está)
-const PAGINA_LABEL={painel:'Painel',lista:'Lista',prog:'Gestão de Doca',massa:'Em Massa',fup:'FUP FC',amazon:'FUP Amazon',caf:'CAFs',pallets:'Retorno de Pallets',insumos:'Insumos HUB',veiculos:'Cadastro de Veículos',analise:'Análise',reportpcp:'Report PCP',descarga:'Painel de Descarga','tv-yard':'TV Yard',tv:'TV',admin:'Admin'};
+const PAGINA_LABEL={painel:'Painel',lista:'Lista',prog:'Gestão de Doca',massa:'Em Massa',fup:'FUP FC',amazon:'FUP Amazon',caf:'CAFs',pallets:'Retorno de Pallets',insumos:'Insumos HUB',veiculos:'Cadastro de Veículos',analise:'Análise',reportpcp:'Report PCP',descarga:'Painel de Descarga',embarque:'Embarques PCP','tv-yard':'TV Yard',tv:'TV',admin:'Admin'};
 // Modo offline: registra no navegador que este usuário está online.
 function pingOnlineLocal(){if(!currentUser)return;try{const o=JSON.parse(localStorage.getItem('trk_online')||'{}');o[currentUser.user]={nome:currentUser.nome,av:currentUser.av,cor:currentUser.cor,perfil:currentUser.perfil,ts:Date.now(),pg:curPage||'painel'};localStorage.setItem('trk_online',JSON.stringify(o));}catch(e){}}
 // Modo offline: remove este usuário da lista local de online.
@@ -4469,7 +4569,7 @@ function clrF(){['fRo','fSt','fTr','fTp','fData'].forEach(i=>{const e=document.g
 // a atualização das outras (ex: um erro no Report PCP não pode deixar o Painel travado
 // mostrando dado velho até o próximo F5).
 function render(){
-  const steps=[buildSels,renderKPIs,renderAlertasDados,renderPainel,renderList,renderListaPallets,renderProg,renderDayBanner];
+  const steps=[buildSels,renderKPIs,renderAlertasDados,renderAlertasBaixaEmb,_pcpRenderSeAberta,renderPainel,renderList,renderListaPallets,renderProg,renderDayBanner];
   if(curPage==='analise')steps.push(renderAnalise);
   steps.forEach(fn=>{try{fn();}catch(e){console.error('render() falhou em',fn.name,e);}});
 }
@@ -4605,7 +4705,7 @@ function cardHTML(op){
       const otV=(otS!==null&&otC!==null)?Math.round((otS+otC)/2):(otS??otC);
       return otV!==null?`<span class="ab" style="background:${_otCor(otV)}22;color:${_otCor(otV)};border:1px solid ${_otCor(otV)}66">OT ${otV}%</span>`:'';
     })()}
-    ${_seloSemMotivo(op)}
+    ${_seloSemMotivo(op)}${_seloBaixaEmb(op)}
     ${tempoNoStatus(op)}
     ${_quickStatusBtns(op)}
   </div>`;
@@ -6257,7 +6357,7 @@ async function deletarCard(){
 function duplicarCard(){
   if(!editId)return;const op=ops.find(o=>o.id===editId);if(!op)return;
   closeModal();
-  const novo={...JSON.parse(JSON.stringify(op)),id:genId(),status:'PROG',realApres:'',realSaida:'',realChegFC:'',realDescarga:'',hist:[{t:ts(),txt:`[${currentUser?.nome||'Usuário'}] Duplicado de ${esc(op.id)}`}],updatedAt:new Date().toISOString(),updatedBy:currentUser?.nome||'Usuário'};
+  const novo={...JSON.parse(JSON.stringify(op)),id:genId(),status:'PROG',realApres:'',realSaida:'',realChegFC:'',realDescarga:'',baixaEmb:null,hist:[{t:ts(),txt:`[${currentUser?.nome||'Usuário'}] Duplicado de ${esc(op.id)}`}],updatedAt:new Date().toISOString(),updatedBy:currentUser?.nome||'Usuário'};
   editId=null;
   document.getElementById('mTitle').textContent='Nova Operação (duplicada)';
   document.getElementById('btnDeletar').style.display='none';
@@ -6445,6 +6545,7 @@ function buildForm(op){
   const dS=dMin(o.planSaida,o.realSaida),dC=dMin(o.planChegFC,o.realChegFC),dA=dMin(o.planApres,o.realApres),dDoc=dMin(o.realChegFC,o.realDescarga);
   document.getElementById('mBody').innerHTML=`
 ${o.id?_timelineViagemHTML(o):''}
+${o.id?_baixaEmbBoxHTML(o):''}
 <div class="sec" style="margin-top:0">📋 Identificação</div>
 <div class="fgrid c3">
   <div class="fg"><label>ID</label><input id="fId" value="${o.id}" placeholder="Auto" ${op&&op.id?'readonly':''}></div>
@@ -7465,13 +7566,14 @@ function setView(name){
   const v=document.getElementById('view-'+name),nb=document.getElementById('tb-'+name),mn=document.getElementById('mn-'+name);
   if(v)v.classList.add('active');if(nb)nb.classList.add('active');if(mn)mn.classList.add('active');
   // Destaca o botão-gatilho do menu suspenso (Relatórios/TV) quando um item dele está ativo
-  if(['fup','amazon','analise','reportpcp','descarga'].includes(name))document.getElementById('tbg-relatorios')?.classList.add('active');
+  if(['fup','amazon','analise','reportpcp','descarga','embarque'].includes(name))document.getElementById('tbg-relatorios')?.classList.add('active');
   if(['tv-yard','tv'].includes(name))document.getElementById('tbg-tv')?.classList.add('active');
   closeAllTabDrops();
   document.body.classList.remove('sidebar-open'); // gaveta fecha sozinha ao trocar de aba
   if(name==='massa')initMassa();if(name==='fup')renderFUP();
   if(name==='analise')renderAnalise();
   if(name==='descarga')renderPainelDescargaView();
+  if(name==='embarque')renderEmbarquePCP();
   if(name==='reportpcp'){
     loading(true);
     Promise.all([loadCAFs(),(_esteirasLoadTried?Promise.resolve():loadEsteiras())]).then(()=>{
@@ -8914,6 +9016,10 @@ function renderAnalise(){
   <h3>Transportadoras × Rotas — quem mais atua</h3>
   ${_renderTranspRotas(data)}
 </div>
+<div class="an-card" data-sec="frota" style="grid-column:1/-1">
+  <h3>Teste de embarque (rotas PCP) — baixa das AWBs</h3>
+  ${_renderBaixaEmbAnalise(data)}
+</div>
 <div class="an-card" data-wide="1" data-sec="frota">
   <h3>Volume por Transportadora</h3>
   ${tArr.length?tArr.map(([n,d])=>{const p=Math.round((d.t/maxT)*100);const perf=d.ok/d.t;const bc=perf>=0.8?'#22c55e':perf>=0.5?'#f59e0b':'#ef4444';return`<div class="tr-row"><span class="tr-name" title="${esc(n)}">${_fichaLink('transp',n)}</span><div class="tr-bar-bg"><div class="tr-bar-fill" style="width:${p}%;background:${bc}"></div></div><span class="tr-cnt">${d.t}</span></div>`;}).join(''):'<p style="color:var(--t3);text-align:center;padding:16px">Sem dados</p>'}
@@ -9330,11 +9436,11 @@ function _tempoNoStatusAtualCAF(c){
 const ABAS_INFO = {
   painel:{ic:'📊',lb:'Painel'}, lista:{ic:'☰',lb:'Lista'}, prog:{ic:'🚪',lb:'Doca'},
   massa:{ic:'⚡',lb:'Em Massa'}, fup:{ic:'📋',lb:'FUP FC'}, amazon:{ic:'📦',lb:'FUP Amazon'},
-  caf:{ic:'📦',lb:'CAFs'}, pallets:{ic:'🔄',lb:'Pallets'}, insumos:{ic:'🧰',lb:'Insumos'}, veiculos:{ic:'🚛',lb:'Veículos'}, analise:{ic:'📈',lb:'Análise'}, reportpcp:{ic:'📋',lb:'Report PCP'}, descarga:{ic:'🚚',lb:'Painel de Descarga'}, tv:{ic:'📺',lb:'TV'},
+  caf:{ic:'📦',lb:'CAFs'}, pallets:{ic:'🔄',lb:'Pallets'}, insumos:{ic:'🧰',lb:'Insumos'}, veiculos:{ic:'🚛',lb:'Veículos'}, analise:{ic:'📈',lb:'Análise'}, reportpcp:{ic:'📋',lb:'Report PCP'}, descarga:{ic:'🚚',lb:'Painel de Descarga'}, embarque:{ic:'📦',lb:'Embarques PCP'}, tv:{ic:'📺',lb:'TV'},
   'tv-yard':{ic:'🏭',lb:'TV Yard'}, admin:{ic:'⚙️',lb:'Admin'},
 };
 // Ordem de prioridade — as primeiras 4 que o usuário tiver acesso ficam fixas na barra
-const ABAS_PRIORIDADE = ['painel','lista','prog','caf','pallets','insumos','veiculos','massa','fup','amazon','analise','descarga','reportpcp','tv','tv-yard','admin'];
+const ABAS_PRIORIDADE = ['painel','lista','prog','caf','pallets','insumos','veiculos','massa','fup','amazon','analise','descarga','embarque','reportpcp','tv','tv-yard','admin'];
 
 // Organiza a navegação mobile: se o perfil tem mais de 4 abas, fixa só as 4 prioritárias
 // na barra e joga o resto pro painel "Mais" + mostra a bolha flutuante.
@@ -13551,7 +13657,7 @@ async function confirmarDuplicarDia(){
     const novo={...JSON.parse(JSON.stringify(op)),
       id:genId(),dataOp:destino,dataProg:hojeLocal(),
       status:'PROG',realApres:'',realSaida:'',realChegFC:'',realDescarga:'',
-      cafs:[],hist:[{t:ts(),txt:`[${who}] Duplicado de ${esc(op.id)} (${fmtD(origem)})`}],
+      cafs:[],hist:[{t:ts(),txt:`[${who}] Duplicado de ${esc(op.id)} (${fmtD(origem)})`}],baixaEmb:null,
       updatedAt:new Date().toISOString(),updatedBy:who
     };
     ops.push(novo);
@@ -13742,6 +13848,288 @@ function _seloSemMotivo(op){
   const txt=[a.saida!==null?'saída':'',a.chegada!==null?'chegada':''].filter(Boolean).join(' e ');
   return `<span class="ab ab-motivo" title="Atraso de ${txt} acima de 30min sem motivo — abra a viagem e preencha">✎ sem motivo (${txt})</span>`;
 }
+
+// ══════════════════════════════════════════════════════════════════
+// BAIXA DO EMBARQUE — rotas PCP_ (teste de embarque)
+// Nas rotas PCP_ a baixa das AWBs é por EMBARQUE (a viagem), no lugar da baixa de cada CAF. Fluxo:
+//   chegada no cliente / encerramento → a macro de abertura de baú foi processada?
+//     SIM → baixa automática nas AWBs (fim)
+//     NÃO → o CRON das 23h50 faz a baixa (contingência) → depois das 23h50 alguém CONFERE se baixou:
+//           baixou → fim · não baixou → baixa manual pendente → baixa manual feita → fim
+// Guardado em operacoes.baixa_embarque (jsonb): {m:'S'|'N',mEm,mPor, c:'OK'|'FALHOU',cEm,cPor, b:'OK',bEm,bPor}.
+// Egress: a coluna NÃO vem na carga normal das viagens — só as viagens PCP buscam ela (≈1 por dia);
+// nas sincronizações seguintes ela vem só nas viagens que mudaram.
+// Quem marca: permissão 'baixa_embarque' (admin, supervisor e torre; liberável por usuário no Admin).
+let _colBaixaEmb=null; // null = ainda não sabe · true = coluna existe · false = falta rodar o SQL no banco
+const SQL_BAIXA_EMB='alter table public.operacoes add column if not exists baixa_embarque jsonb;';
+const _ehRotaPCP=op=>/^PCP_/i.test(op?.rota||'');
+// Busca a baixa do embarque das viagens PCP carregadas (só id + baixa → poucos bytes).
+async function _carregarBaixasPCP(){
+  if(!supabaseOK)return;
+  const cutoff=new Date();cutoff.setDate(cutoff.getDate()-90);
+  try{
+    const r=await sbFetch(`${TABELA}?rota=like.PCP*&data_op=gte.${dateLocal(cutoff)}&select=id,baixa_embarque`);
+    _colBaixaEmb=true;
+    const m={};(r||[]).forEach(x=>{m[x.id]=x.baixa_embarque||null;});
+    ops.forEach(o=>{if(Object.prototype.hasOwnProperty.call(m,o.id))o.baixaEmb=m[o.id];});
+  }catch(e){
+    if(/baixa_embarque|42703/.test(e.message||''))_colBaixaEmb=false;
+    else console.warn('_carregarBaixasPCP:',e);
+  }
+}
+// Primeiro CRON (23h50) a partir de um horário de referência.
+function _cronDe(ref){
+  const d=ref?new Date(ref):null;if(!d||isNaN(d))return null;
+  const c=new Date(d);c.setHours(23,50,0,0);
+  if(d>c)c.setDate(c.getDate()+1);
+  return c;
+}
+const _bxeHora=iso=>{const d=iso?new Date(iso):null;return d&&!isNaN(d)?d.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).replace(',',''):'';};
+// Situação da baixa do embarque. null = não é rota PCP ou ainda não chegou no cliente.
+function _baixaEmbSituacao(op){
+  if(!_ehRotaPCP(op)||!['AGUDESC','FIN'].includes(op.status))return null;
+  const b=op.baixaEmb||{};
+  if(b.b==='OK')return{k:'manual',lb:'Baixa manual feita',fim:true};
+  if(b.m==='S')return{k:'auto',lb:'Baixa automática (macro de baú)',fim:true};
+  if(b.m==='N'){
+    if(b.c==='OK')return{k:'cronok',lb:'Baixa via CRON confirmada',fim:true};
+    if(b.c==='FALHOU')return{k:'manualpend',lb:'CRON não baixou — fazer baixa manual',alerta:true};
+    const cron=_cronDe(String(op.realDescarga||'').length>5?op.realDescarga:b.mEm);
+    if(cron&&new Date()<cron)return{k:'aguarda',lb:`Aguardando CRON ${cron.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})} 23h50`,cron};
+    return{k:'conferir',lb:'Conferir se o CRON baixou',alerta:true,cron};
+  }
+  return{k:'semverif',lb:'Macro de baú não verificada',pend:true};
+}
+// Grava uma ação da baixa do embarque (lê o valor atual do banco, aplica só esta ação e grava só essa coluna —
+// um formulário aberto em outro aparelho não apaga a marcação ao salvar).
+async function _baixaEmbMarcar(opId,acao){
+  if(!hasPerm('baixa_embarque')){showToast('⛔ Sem permissão para a baixa do embarque','err');return;}
+  if(!supabaseOK){showToast('⚠ Sem conexão com o banco — tente de novo quando voltar','err');return;}
+  if(_colBaixaEmb===false){showToast('⚠ Falta atualizar o banco para usar a baixa do embarque (veja o aviso na viagem)','err');return;}
+  const op=ops.find(o=>o.id===opId);if(!op)return;
+  if(acao==='desfazer'&&!confirm('Reabrir a baixa deste embarque? As marcações serão desfeitas (fica registrado no histórico).'))return;
+  if(acao==='cronFalhou'&&!confirm('Confirmar que o CRON NÃO fez a baixa das AWBs? O embarque fica com baixa manual pendente.'))return;
+  if(!_iniciarTrava('bxe-'+opId))return;
+  try{
+    const r=await sbFetch(`${TABELA}?id=eq.${encodeURIComponent(opId)}&select=baixa_embarque`);
+    if(!Array.isArray(r)||!r.length){showToast('⚠ Viagem não encontrada no banco','err');return;}
+    _colBaixaEmb=true;
+    const atual=r[0].baixa_embarque||{};
+    const who=currentUser?.nome||'Sistema',agora=new Date().toISOString();
+    const A={
+      macroSim:[{m:'S',mEm:agora,mPor:who},'macro de abertura de baú processada → baixa automática nas AWBs'],
+      macroNao:[{m:'N',mEm:agora,mPor:who},'macro de abertura de baú NÃO processada → baixa fica para o CRON das 23h50'],
+      cronOk:[{c:'OK',cEm:agora,cPor:who},'conferido: o CRON fez a baixa das AWBs'],
+      cronFalhou:[{c:'FALHOU',cEm:agora,cPor:who},'conferido: o CRON NÃO fez a baixa das AWBs — baixa manual pendente'],
+      manualOk:[{b:'OK',bEm:agora,bPor:who},'baixa manual das AWBs feita'],
+      desfazer:[null,'baixa do embarque reaberta (marcações desfeitas)']
+    }[acao];
+    if(!A)return;
+    const novo=acao==='desfazer'?null:{...atual,...A[0]};
+    await sbUpdate(TABELA,opId,{baixa_embarque:novo,updated_at:agora,updated_by:who});
+    op.baixaEmb=novo;op.updatedAt=agora;op.updatedBy=who;
+    await addHist(op,`[${who}] Baixa do embarque: ${A[1]}`);
+    _publishAbly('ops_update',{id:opId,status:op.status,action:'update'});
+    const box=document.getElementById('baixaEmbBox');if(box&&editId===opId)box.outerHTML=_baixaEmbBoxHTML(op);
+    render();
+    showToast('✅ Baixa do embarque: '+A[1],'ok');
+  }catch(e){
+    if(/baixa_embarque|42703|PGRST204/.test(e.message||'')){_colBaixaEmb=false;showToast('⚠ Falta atualizar o banco para usar a baixa do embarque (veja o aviso na viagem)','err');}
+    else{console.error('_baixaEmbMarcar:',e);showToast('❌ Não consegui gravar a baixa do embarque','err');}
+  }finally{_liberarTrava('bxe-'+opId);}
+}
+// Bloco "Baixa do embarque (AWBs)" no formulário da viagem — só rotas PCP_.
+function _baixaEmbBoxHTML(op){
+  if(!op||!_ehRotaPCP(op))return'';
+  const tit='<div class="bxe-tit">📦 Baixa do embarque (AWBs)</div>';
+  if(_colBaixaEmb===false)return`<div id="baixaEmbBox" class="bxe bxe-aviso">${tit}<p>Falta atualizar o banco para usar este recurso. No Supabase (projetos A e B), em SQL Editor, rode:</p><code>${esc(SQL_BAIXA_EMB)}</code></div>`;
+  const s=_baixaEmbSituacao(op);
+  if(!s)return`<div id="baixaEmbBox" class="bxe">${tit}<p>Disponível a partir da chegada no cliente (Aguardando Descarga).</p></div>`;
+  const b=op.baixaEmb||{},pode=hasPerm('baixa_embarque');
+  const bt=(acao,txt,cls)=>pode?`<button type="button" class="bxe-bt ${cls||''}" onclick="_baixaEmbMarcar('${esc(op.id)}','${acao}')">${txt}</button>`:'';
+  const linhas=[
+    b.m?`Macro de baú: <b>${b.m==='S'?'processada':'não processada'}</b> — ${esc(b.mPor||'')} ${_bxeHora(b.mEm)}`:'',
+    b.c?`CRON: <b>${b.c==='OK'?'baixou':'não baixou'}</b> — conferido por ${esc(b.cPor||'')} ${_bxeHora(b.cEm)}`:'',
+    b.b?`Baixa manual feita — ${esc(b.bPor||'')} ${_bxeHora(b.bEm)}`:''
+  ].filter(Boolean).map(t=>`<div class="bxe-l">${t}</div>`).join('');
+  let acoes='';
+  if(s.k==='semverif')acoes=`<div class="bxe-q">A macro de abertura de baú foi processada?</div>${bt('macroSim','Sim — baixa automática','ok')}${bt('macroNao','Não — fica para o CRON 23h50','al')}`;
+  else if(s.k==='aguarda')acoes=`<div class="bxe-q">Depois das 23h50, confira se o CRON baixou as AWBs.</div>${bt('cronOk','CRON baixou ✓','ok')}${bt('cronFalhou','CRON não baixou ✗','cr')}`;
+  else if(s.k==='conferir')acoes=`<div class="bxe-q">O CRON das 23h50 já rodou. Ele fez a baixa das AWBs?</div>${bt('cronOk','Sim, baixou ✓','ok')}${bt('cronFalhou','Não baixou ✗','cr')}`;
+  else if(s.k==='manualpend')acoes=`<div class="bxe-q">Faça a baixa manual das AWBs no sistema e marque aqui.</div>${bt('manualOk','Baixa manual feita ✓','ok')}`;
+  if((b.m||b.c||b.b)&&pode)acoes+=`<button type="button" class="bxe-desf" onclick="_baixaEmbMarcar('${esc(op.id)}','desfazer')">desfazer</button>`;
+  if(!pode&&!s.fim)acoes+=`<div class="bxe-q">Só quem tem a permissão "Baixa do embarque (PCP)" marca esta etapa.</div>`;
+  return`<div id="baixaEmbBox" class="bxe bxe-${s.k}">${tit}<div class="bxe-st"><span class="bxe-pill">${esc(s.lb)}</span></div>${linhas}<div class="bxe-acoes">${acoes}</div></div>`;
+}
+// Selo no cartão do Painel (rotas PCP_).
+function _seloBaixaEmb(op){
+  if(_colBaixaEmb===false)return''; // banco ainda sem a coluna: o aviso fica só dentro da viagem
+  const s=_baixaEmbSituacao(op);if(!s)return'';
+  if(s.fim)return`<span class="ab ab-bxe ok" title="${esc(s.lb)}">✓ baixa ${s.k==='auto'?'automática':s.k==='cronok'?'via CRON':'manual'}</span>`;
+  if(s.k==='semverif'&&op.status!=='FIN')return`<span class="ab ab-bxe" title="Ao encerrar, verificar se a macro de abertura de baú foi processada">📦 verificar macro de baú</span>`;
+  return`<span class="ab ab-bxe ${s.alerta?'cr':''}" title="Baixa do embarque (AWBs)">📦 ${esc(s.lb)}</span>`;
+}
+let _alertasBxeAberto=false;
+// Faixa no topo do Painel: embarques PCP com a baixa pendente.
+// Sempre: "conferir se o CRON baixou" e "baixa manual pendente" (de qualquer dia, até alguém resolver).
+// Sem verificação da macro de baú: de dias anteriores sempre (SLA vencido); de hoje, a partir das 20h (mesmo SLA da
+// baixa de CAF).
+function renderAlertasBaixaEmb(){
+  const el=document.getElementById('alertasBaixaEmb');if(!el)return;
+  if(_colBaixaEmb===false||(!hasPerm('baixa_embarque')&&!hasPerm('viagem_status'))){el.innerHTML='';return;}
+  const hoje=hojeLocal(),depois20h=new Date().getHours()>=20;
+  // sem verificação: viagens de dias anteriores (SLA já venceu) sempre; as de hoje só a partir das 20h
+  const itens=ops.filter(_ehRotaPCP).map(o=>({o,s:_baixaEmbSituacao(o)})).filter(({o,s})=>s&&(s.alerta||(s.k==='semverif'&&(o.dataOp<hoje||(o.dataOp===hoje&&depois20h)))));
+  if(!itens.length){el.innerHTML='';return;}
+  const nAl=itens.filter(x=>x.s.alerta).length,nSv=itens.length-nAl;
+  const resumo=[nAl?`${nAl} embarque${nAl>1?'s':''} PCP com baixa do CRON a conferir/pendente`:'',nSv?`${nSv} sem verificação da macro de baú (SLA 23:59)`:''].filter(Boolean).join(' · ');
+  el.innerHTML=`<div class="adq bxe-faixa${nAl?' cr':''}">
+    <button class="adq-head" onclick="_alertasBxeAberto=!_alertasBxeAberto;renderAlertasBaixaEmb()"><span>📦 Baixa do embarque: ${resumo}</span><b>${_alertasBxeAberto?'fechar ▴':'ver ▾'}</b></button>
+    ${_alertasBxeAberto?`<div class="adq-body">${itens.map(({o,s})=>`<div class="adq-item" onclick="openEdit('${esc(o.id)}')"><b>${esc(o.codigoCurto||o.id)}</b><span>${esc(o.rota)} · ${esc(o.transp||'—')} · ${fmtD(o.dataOp)}</span><small>${esc(s.lb)}</small></div>`).join('')}</div>`:''}
+  </div>`;
+}
+// Análise: como os embarques PCP estão sendo baixados, por transportadora (só os que já passaram da chegada no cliente).
+function _renderBaixaEmbAnalise(data){
+  const lista=data.filter(o=>_ehRotaPCP(o)&&['AGUDESC','FIN'].includes(o.status));
+  if(_colBaixaEmb===false)return'<p style="color:var(--t3);padding:12px">Falta atualizar o banco (coluna baixa_embarque) para acompanhar a baixa dos embarques PCP.</p>';
+  if(!lista.length)return'<p style="color:var(--t3);text-align:center;padding:16px">Nenhum embarque PCP encerrado no período.</p>';
+  const grupos={};
+  lista.forEach(o=>{const t=o.transp||'—',s=_baixaEmbSituacao(o);const g=grupos[t]=grupos[t]||{n:0,auto:0,cron:0,manual:0,pend:0,sem:0};g.n++;
+    if(s.k==='auto')g.auto++;else if(s.k==='cronok')g.cron++;else if(s.k==='manual')g.manual++;else if(s.k==='semverif')g.sem++;else g.pend++;});
+  const tot=Object.values(grupos).reduce((a,g)=>{Object.keys(g).forEach(k=>a[k]=(a[k]||0)+g[k]);return a;},{});
+  const pct=(a,b)=>b?Math.round(a/b*100)+'%':'—';
+  const linha=(nome,g,neg)=>`<tr${neg?' style="font-weight:800"':''}><td>${neg?'Total':_fichaLink('transp',nome)}</td><td class="mono" style="text-align:center">${g.n}</td>
+    <td class="mono" style="text-align:center;color:var(--green)">${g.auto} <small>(${pct(g.auto,g.n)})</small></td><td class="mono" style="text-align:center">${g.cron}</td>
+    <td class="mono" style="text-align:center">${g.manual}</td><td class="mono" style="text-align:center;color:${g.pend?'var(--red)':'inherit'}">${g.pend}</td><td class="mono" style="text-align:center;color:${g.sem?'#d97706':'inherit'}">${g.sem}</td></tr>`;
+  return`<p style="font-size:.72rem;color:var(--t2);margin-bottom:10px">Baixa automática = macro de abertura de baú processada. Via CRON = macro não processada e o CRON das 23h50 baixou. Manual = o CRON não baixou e a baixa foi feita à mão.</p>
+  <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:.74rem">
+    <thead><tr><th style="text-align:left">Transportadora</th><th>Embarques</th><th>Baixa automática</th><th>Via CRON</th><th>Manual</th><th>Pendente</th><th>Sem verificação</th></tr></thead>
+    <tbody>${Object.entries(grupos).sort((a,b)=>b[1].n-a[1].n).map(([n,g])=>linha(n,g)).join('')}${linha('',tot,true)}</tbody></table></div>`;
+}
+
+// ══════════════════════════════════════════════════════════════════
+// EMBARQUES PCP — acompanhamento das rotas PCP_ (teste de embarque)
+// Etapas: Programado → Embarque fechado (saída real) → No cliente (chegada real) → Encerrado (descarga real)
+// → Baixa das AWBs (macro de baú / CRON 23h50 / manual — ver BAIXA DO EMBARQUE).
+// Só usa as viagens já carregadas (nenhuma consulta nova ao banco).
+// ══════════════════════════════════════════════════════════════════
+let _pcpPeriodo='7d',_pcpFC='',_pcpTransp='',_pcpBusca='';
+const PCP_PERIODOS={hoje:'Hoje',ontem:'Ontem','7d':'Últimos 7 dias','30d':'Últimos 30 dias','90d':'Últimos 90 dias'};
+// Intervalo de datas (dataOp) do período escolhido.
+function _pcpIntervalo(){
+  const d=n=>dateLocal(new Date(Date.now()-n*86400000));
+  return{hoje:[d(0),d(0)],ontem:[d(1),d(1)],'7d':[d(6),d(0)],'30d':[d(29),d(0)],'90d':[d(89),'9999-12-31']}[_pcpPeriodo]||[d(6),d(0)];
+}
+// Etapa atual (0 programado · 1 embarque fechado · 2 no cliente · 3 encerrado · 4 baixa concluída).
+function _pcpEtapa(o){
+  const s=_baixaEmbSituacao(o);
+  if(o.status==='FIN')return s&&s.fim?4:3;
+  if(o.status==='AGUDESC')return 2;
+  if(o.status==='TRAN'||o.realSaida)return 1;
+  return 0;
+}
+// Viagens PCP com os filtros da aba (período, FC, transportadora, busca).
+function _pcpLista(){
+  const [de,ate]=_pcpIntervalo(),q=_pcpBusca.trim().toLowerCase(),qp=normPlaca(_pcpBusca);
+  return ops.filter(o=>_ehRotaPCP(o)&&o.status!=='CANC'&&o.dataOp>=de&&o.dataOp<=ate
+    &&(!_pcpFC||_fcFromRota(o.rota)===_pcpFC)&&(!_pcpTransp||o.transp===_pcpTransp)
+    &&(!q||(qp&&normPlaca(o.placa).includes(qp))||(o.mot||'').toLowerCase().includes(q)||(o.codigoCurto||o.id).toLowerCase().includes(q)))
+    .sort((a,b)=>(b.dataOp+(b.planApres||'')).localeCompare(a.dataOp+(a.planApres||'')));
+}
+// Horário real + diferença para o planejado ("17:22 · +1h 22min").
+function _pcpHora(real,plan,o){
+  if(!real)return plan?`<span class="pcpx-plan">prev. ${esc(toTime(plan)||plan)}</span>`:'<span class="pcpx-plan">—</span>';
+  const d=plan?dMin(plan,real):null;
+  const cor=d===null?'':d>30?'late':d>0?'warn':'ok';
+  return `<b>${esc(toTime(real)||real)}</b>${d!==null?` <small class="pcpx-d ${cor}">${fDiff(d)}</small>`:''}`;
+}
+// Botões compactos da baixa (mesmas ações do bloco da viagem).
+function _pcpAcoesBaixa(o,s){
+  if(!s||s.fim||!hasPerm('baixa_embarque')||_colBaixaEmb===false)return'';
+  const bt=(a,t,c)=>`<button class="pcpx-bt ${c||''}" onclick="event.stopPropagation();_baixaEmbMarcar('${esc(o.id)}','${a}')">${t}</button>`;
+  if(s.k==='semverif')return`<div class="pcpx-acoes"><span>Macro de baú?</span>${bt('macroSim','Sim','ok')}${bt('macroNao','Não','al')}</div>`;
+  if(s.k==='aguarda'||s.k==='conferir')return`<div class="pcpx-acoes"><span>CRON baixou?</span>${bt('cronOk','Sim','ok')}${bt('cronFalhou','Não','cr')}</div>`;
+  if(s.k==='manualpend')return`<div class="pcpx-acoes">${bt('manualOk','Baixa manual feita','ok')}</div>`;
+  return'';
+}
+// Resumo do período + pendências de baixa (de qualquer dia).
+function _pcpHTMLTopo(lista){
+  const c={n:lista.length,tran:0,cli:0,fim:0,auto:0,baixadas:0};
+  lista.forEach(o=>{const e=_pcpEtapa(o);if(e===1)c.tran++;if(e===2)c.cli++;if(e>=3)c.fim++;
+    const s=_baixaEmbSituacao(o);if(s&&s.fim){c.baixadas++;if(s.k==='auto')c.auto++;}});
+  const pend=ops.filter(_ehRotaPCP).map(o=>({o,s:_baixaEmbSituacao(o)})).filter(x=>x.s&&(x.s.alerta||(x.s.k==='semverif'&&x.o.status==='FIN')))
+    .sort((a,b)=>(a.o.dataOp||'').localeCompare(b.o.dataOp||''));
+  const m=(v,lb,cls)=>`<div class="pdx-res-m"><b class="${cls||'w'}">${v}</b><span>${lb}</span></div>`;
+  const pctAuto=c.baixadas?Math.round(c.auto/c.baixadas*100)+'%':'—';
+  return`<section class="pdx-res pcpx-res">
+      <div class="pdx-res-id"><span>${esc(PCP_PERIODOS[_pcpPeriodo])}</span><b>${c.n} embarque${c.n!==1?'s':''} PCP</b></div>
+      ${m(c.tran,'Em trânsito','a12')}${m(c.cli,'No cliente','a16')}${m(c.fim,'Encerrados')}${m(pctAuto,'Baixa automática','ok')}${m(pend.length,'Pendências de baixa',pend.length?'a24':'w')}
+    </section>
+    ${_colBaixaEmb===false?`<div class="pdx-card pcpx-aviso">⚙️ Para acompanhar a baixa das AWBs, falta criar a coluna no banco (projetos A e B): <code>${esc(SQL_BAIXA_EMB)}</code></div>`:''}
+    ${pend.length?`<section class="pdx-card pcpx-pend"><div class="pcpx-pend-h">📦 Pendências de baixa <small>de qualquer dia, até alguém resolver</small></div>
+      ${pend.map(({o,s})=>`<div class="pcpx-pend-i" onclick="openEdit('${esc(o.id)}')"><b>${esc(o.codigoCurto||o.id)}</b><span>${esc(_pdNomeFC(_fcFromRota(o.rota)))} · ${esc(o.transp||'—')} · ${fmtD(o.dataOp)}</span><span class="pcpx-pill ${s.alerta?'cr':'at'}">${esc(s.lb)}</span>${_pcpAcoesBaixa(o,s)}</div>`).join('')}
+    </section>`:''}`;
+}
+// Tabela das viagens do período.
+function _pcpHTMLLinhas(lista){
+  if(!lista.length)return'<div class="pdx-tab-vazio">Nenhum embarque PCP nesse período/filtro.</div>';
+  const etapas=['Programado','Embarque fechado','No cliente','Encerrado','Baixa'];
+  const linha=o=>{
+    const e=_pcpEtapa(o),s=_baixaEmbSituacao(o);
+    // verde = etapa feita · laranja = etapa atual · vermelho = encerrada com baixa pendente/conferir
+    const passos=etapas.map((lb,i)=>{const cls=e===4||i<e?'feito':i===e?(s&&s.alerta?'alerta':'atual'):'';return`<i class="${cls}" title="${lb}"></i>`;}).join('');
+    const cli=tempoAguardandoDescarga(o);
+    const baixa=!s?'<span class="pcpx-plan">—</span>':`<span class="pcpx-pill ${s.fim?'ok':s.alerta?'cr':'at'}">${esc(s.lb)}</span>${_pcpAcoesBaixa(o,s)}`;
+    return`<tr class="pdx-r" onclick="openEdit('${esc(o.id)}')" title="Toque para abrir a viagem">
+      <td data-l="Embarque"><b class="pdx-mono">${esc(o.codigoCurto||o.id)}</b><small class="pcpx-sub">${fmtD(o.dataOp)} · ${esc(_pdPlaca(o.placa))} · ${esc(o.mot||'—')}</small></td>
+      <td data-l="FC"><span class="pdx-fcb">${esc(_pdNomeFC(_fcFromRota(o.rota)))}</span></td>
+      <td data-l="Transportadora">${esc(o.transp||'—')}</td>
+      <td data-l="Etapa"><div class="pcpx-passos">${passos}</div><small class="pcpx-sub">${e===4?'Baixa concluída':etapas[e]}</small></td>
+      <td data-l="Embarque fechado" class="pdx-mono">${_pcpHora(o.realSaida,o.planSaida,o)}</td>
+      <td data-l="Chegada no cliente" class="pdx-mono">${_pcpHora(o.realChegFC,o.planChegFC,o)}</td>
+      <td data-l="Encerramento" class="pdx-mono">${o.realDescarga?`<b>${esc(toTime(o.realDescarga)||o.realDescarga)}</b>`:'—'}${cli?` <small class="pcpx-sub">${cli.finalizado?'no cliente':'esperando'} ${esc(cli.txt)}</small>`:''}</td>
+      <td data-l="Baixa das AWBs">${baixa}</td>
+    </tr>`;
+  };
+  return`<div class="pdx-tab-wrap"><table class="pdx-t pcpx-t"><thead><tr><th>Embarque</th><th>FC</th><th>Transportadora</th><th>Etapa</th><th>Embarque fechado</th><th>Chegada no cliente</th><th>Encerramento</th><th>Baixa das AWBs</th></tr></thead>
+    <tbody>${lista.map(linha).join('')}</tbody></table></div>
+    <div class="pdx-tab-foot"><span>${lista.length} embarque${lista.length!==1?'s':''} · horário real e diferença para o planejado (tolerância de 30min)</span><span>Toque na linha para abrir a viagem</span></div>`;
+}
+// Aba Embarques PCP: monta a tela completa.
+function renderEmbarquePCP(){
+  const host=document.getElementById('pcpxBody');if(!host)return;
+  const lista=_pcpLista();
+  const transps=[...new Set(ops.filter(_ehRotaPCP).map(o=>o.transp).filter(Boolean))].sort();
+  const fcs=[...new Set(ops.filter(_ehRotaPCP).map(o=>_fcFromRota(o.rota)).filter(Boolean))].sort();
+  host.innerHTML=`<div class="pdx pcpx"><main class="pdx-main">
+    <div class="pdx-head">
+      <div><div class="pdx-bread">Operação <span>/</span> Teste de embarque</div>
+        <h1 class="pdx-tit">Embarques PCP</h1>
+        <div class="pdx-sub">Rotas ${esc(_pdJuntar([...new Set(ops.filter(_ehRotaPCP).map(o=>o.rota))].sort())||'PCP')} · da programação à baixa das AWBs</div></div>
+      <div class="pcpx-filtros">
+        <select onchange="_pcpPeriodo=this.value;_pcpAtualizar()" aria-label="Período">${Object.entries(PCP_PERIODOS).map(([k,v])=>`<option value="${k}"${k===_pcpPeriodo?' selected':''}>${v}</option>`).join('')}</select>
+        <select onchange="_pcpFC=this.value;_pcpAtualizar()" aria-label="FC"><option value="">Todos os FCs</option>${fcs.map(f=>`<option value="${esc(f)}"${f===_pcpFC?' selected':''}>${esc(_pdNomeFC(f))}</option>`).join('')}</select>
+        <select onchange="_pcpTransp=this.value;_pcpAtualizar()" aria-label="Transportadora"><option value="">Todas as transportadoras</option>${transps.map(t=>`<option${t===_pcpTransp?' selected':''}>${esc(t)}</option>`).join('')}</select>
+        <label class="pdx-busca">${_pdIc('busca')}<input type="search" placeholder="Placa, motorista ou código" value="${esc(_pcpBusca)}" oninput="_pcpBusca=this.value;_pcpAtualizar(true)"></label>
+      </div>
+    </div>
+    <div id="pcpxTopo">${_pcpHTMLTopo(lista)}</div>
+    <section class="pdx-card pdx-tab"><div class="pdx-tab-head"><div><div class="pdx-tab-tit">Viagens do período <span id="pcpxCont" class="pdx-cont">${lista.length}</span></div>
+      <div class="pdx-tab-sub">Mais recentes primeiro · etapas: programado → embarque fechado → no cliente → encerrado → baixa</div></div></div>
+      <div id="pcpxLinhas">${_pcpHTMLLinhas(lista)}</div></section>
+  </main></div>`;
+}
+// Atualiza resumo e tabela sem redesenhar os filtros (quem digita na busca não perde o cursor).
+function _pcpAtualizar(soTabela){
+  const topo=document.getElementById('pcpxTopo'),lin=document.getElementById('pcpxLinhas');
+  if(!topo||!lin){renderEmbarquePCP();return;}
+  const lista=_pcpLista();
+  if(!soTabela)topo.innerHTML=_pcpHTMLTopo(lista);
+  lin.innerHTML=_pcpHTMLLinhas(lista);
+  const c=document.getElementById('pcpxCont');if(c)c.textContent=lista.length;
+}
+// Chamado no render() geral (dados novos via Ably/sync): atualiza só se a aba estiver aberta.
+function _pcpRenderSeAberta(){if(curPage==='embarque')_pcpAtualizar();}
 
 // Viagens que provavelmente alguém esqueceu de atualizar:
 // • em trânsito e já passou 6h do horário planejado de chegada (ou 18h da saída, se não houver plano);
