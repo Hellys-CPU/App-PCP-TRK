@@ -132,6 +132,7 @@ Roda 100% no navegador. Não existe backend próprio além do Supabase e de duas
   - No PC, tabela.
   - No tablet, cartões com botão de próximo status.
   - Ciclo: Em Produção → Produzida → Em Auditoria GRIS → Vinculada a Veículo → Processo de Entrega → Entrega Realizada.
+- **Embarques PCP** (Relatórios): acompanhamento só das viagens `PCP_` — resumo do período, pendências de baixa com ação direta e lista com as 5 etapas (programado → embarque fechado → no cliente → encerrado → baixa). Usa só os dados já carregados.
 - **Baixa do embarque (rotas `PCP_`, teste de embarque)**: no lugar da baixa de CAF, a baixa das AWBs é do embarque. Macro de abertura de baú processada → baixa automática; não processada → CRON 23h50, conferido depois (baixou / não baixou → baixa manual). Coluna `operacoes.baixa_embarque` (jsonb), carregada só para as viagens PCP; permissão `baixa_embarque`.
 - **Painel de Descarga**: fila aguardando descarga com cronômetro ao vivo, filtro por FC e imagem para mandar no WhatsApp.
 - **FUP FC / FUP Amazon**: acompanhamento por FC. O FUP Amazon tem justificativas de atraso de descarga.
