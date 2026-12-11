@@ -1184,6 +1184,37 @@ body.dark .pdx-res{border:1px solid var(--bd);}
   .pdx-t td:nth-child(7){grid-area:lim;justify-self:end;}
   .pdx-tab-foot{padding:14px 16px;}
 }
+/* Baixa do embarque (rotas PCP) */
+.bxe{border:1.5px solid var(--bd);border-radius:var(--rs);padding:12px 14px;margin:10px 0;background:var(--bg2);font-size:.76rem;}
+.bxe-tit{font-weight:700;color:var(--gray3);margin-bottom:6px;}
+.bxe p{color:var(--t2);line-height:1.5;}
+.bxe code{display:block;margin-top:6px;background:var(--bg3);border-radius:6px;padding:6px 8px;font-family:var(--font-mono);font-size:.7rem;user-select:all;white-space:pre-wrap;}
+.bxe-st{margin-bottom:6px;}
+.bxe-pill{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:.74rem;padding:3px 9px;border-radius:999px;background:var(--bg3);color:var(--t2);}
+.bxe-pill::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;}
+.bxe-auto .bxe-pill,.bxe-cronok .bxe-pill,.bxe-manual .bxe-pill{background:var(--green2);color:var(--green);}
+.bxe-aguarda .bxe-pill{background:var(--yellow2);color:var(--yellow);}
+.bxe-conferir .bxe-pill,.bxe-manualpend .bxe-pill{background:var(--red3);color:var(--red);}
+.bxe-conferir,.bxe-manualpend{border-color:var(--red);}
+.bxe-aviso{border-style:dashed;}
+.bxe-l{color:var(--t2);margin:2px 0;}
+.bxe-l b{color:var(--text);}
+.bxe-acoes{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;}
+.bxe-q{flex-basis:100%;color:var(--text);font-weight:600;}
+.bxe-bt{border:1.5px solid var(--bd);background:var(--bg3);color:var(--text);border-radius:8px;padding:8px 12px;font:inherit;font-size:.74rem;font-weight:700;cursor:pointer;min-height:38px;}
+.bxe-bt.ok{border-color:var(--green);color:var(--green);}
+.bxe-bt.al{border-color:#d97706;color:#d97706;}
+.bxe-bt.cr{border-color:var(--red);color:var(--red);}
+.bxe-desf{margin-left:auto;background:none;border:none;color:var(--t2);font:inherit;font-size:.7rem;text-decoration:underline;cursor:pointer;}
+.ab.ab-bxe{background:var(--yellow2);color:var(--yellow);}
+.ab.ab-bxe.cr{background:var(--red3);color:var(--red);}
+.ab.ab-bxe.ok{background:var(--green2);color:var(--green);}
+.bxe-faixa{background:rgba(217,119,6,.08);border-bottom-color:rgba(217,119,6,.35);}
+.bxe-faixa .adq-head{color:#b45309;}
+.bxe-faixa.cr{background:var(--red3);border-bottom-color:var(--red);}
+.bxe-faixa.cr .adq-head{color:var(--red);}
+body.dark .bxe-faixa .adq-head{color:#e3b341;}
+body.dark .bxe-faixa.cr .adq-head{color:var(--red);}
 </style>
 </head>
 <body>
@@ -1291,6 +1322,7 @@ body.dark .pdx-res{border:1px solid var(--bd);}
 <!-- PAINEL -->
 <div class="view active" id="view-painel">
   <div id="alertasDados"></div>
+  <div id="alertasBaixaEmb"></div>
   <div class="kpi-bar" id="kpiBar"></div>
   <div class="toolbar">
     <input id="sQ" placeholder="🔍 VG, ID, placa, motorista, SM..."/>
@@ -2496,16 +2528,16 @@ body.dark .pdx-res{border:1px solid var(--bd);}
 
 // ═══ PERMISSÕES POR PERFIL ═══
 const PERMS_BASE = {
-  admin:          {viagem_criar:1,viagem_editar:1,viagem_status:1,viagem_deletar:1,doca_atrelar:1,caf_criar:1,caf_editar:1,caf_status_full:1,caf_deletar:1,caf_rua:1,caf_editar_num:1,importar:1,exportar:1,admin:1,pptx:1,pallet_gerir:1,pallet_deletar:1,pallet_inventario:1,pallet_horarios:1,pallet_auditoria:1,insumo_gerir:1,insumo_credito_debito:1,veiculos_gerir:1,esteira_gerir:1,assistente_ia:0},
-  supervisor:     {viagem_criar:1,viagem_editar:1,viagem_status:1,viagem_deletar:1,doca_atrelar:1,caf_criar:1,caf_editar:1,caf_status_full:1,caf_deletar:1,caf_rua:1,caf_editar_num:1,importar:1,exportar:1,admin:1,pptx:0,pallet_gerir:1,pallet_deletar:1,pallet_inventario:1,pallet_horarios:1,pallet_auditoria:1,insumo_gerir:1,insumo_credito_debito:0,veiculos_gerir:1,esteira_gerir:1,assistente_ia:0},
-  torre_controle: {viagem_criar:1,viagem_editar:1,viagem_status:1,viagem_deletar:0,doca_atrelar:1,caf_criar:0,caf_editar:0,caf_status_full:0,caf_deletar:0,caf_rua:0,caf_editar_num:0,importar:0,exportar:0,admin:0,pptx:0,pallet_gerir:1,pallet_deletar:0,pallet_inventario:0,pallet_horarios:1,pallet_auditoria:0,insumo_gerir:0,insumo_credito_debito:0,veiculos_gerir:1,esteira_gerir:0,assistente_ia:0},
-  doca:           {viagem_criar:0,viagem_editar:0,viagem_status:0,viagem_deletar:0,doca_atrelar:1,caf_criar:0,caf_editar:0,caf_status_full:0,caf_deletar:0,caf_rua:0,caf_editar_num:0,importar:0,exportar:0,admin:0,pptx:0,pallet_gerir:1,pallet_deletar:0,pallet_inventario:0,pallet_horarios:0,pallet_auditoria:1,insumo_gerir:0,insumo_credito_debito:0,veiculos_gerir:0,esteira_gerir:0,assistente_ia:0},
-  operador_caf:   {viagem_criar:0,viagem_editar:0,viagem_status:0,viagem_deletar:0,doca_atrelar:0,caf_criar:1,caf_editar:1,caf_status_full:0,caf_deletar:0,caf_rua:1,caf_editar_num:0,importar:0,exportar:0,admin:0,pptx:0,pallet_gerir:0,pallet_deletar:0,pallet_inventario:0,pallet_horarios:0,pallet_auditoria:0,insumo_gerir:0,insumo_credito_debito:0,veiculos_gerir:0,esteira_gerir:0,assistente_ia:0},
-  visualizador:   {viagem_criar:0,viagem_editar:0,viagem_status:0,viagem_deletar:0,doca_atrelar:0,caf_criar:0,caf_editar:0,caf_status_full:0,caf_deletar:0,caf_rua:0,caf_editar_num:0,importar:0,exportar:0,admin:0,pptx:0,pallet_gerir:0,pallet_deletar:0,pallet_inventario:0,pallet_horarios:0,pallet_auditoria:0,insumo_gerir:0,insumo_credito_debito:0,veiculos_gerir:0,esteira_gerir:0,assistente_ia:0},
-  lideranca:      {viagem_criar:0,viagem_editar:0,viagem_status:0,viagem_deletar:0,doca_atrelar:0,caf_criar:0,caf_editar:0,caf_status_full:0,caf_deletar:0,caf_rua:0,caf_editar_num:0,importar:0,exportar:0,admin:0,pptx:0,pallet_gerir:0,pallet_deletar:0,pallet_inventario:0,pallet_horarios:0,pallet_auditoria:0,insumo_gerir:1,insumo_credito_debito:1,veiculos_gerir:0,esteira_gerir:1,assistente_ia:0},
-  tv_publica:     {viagem_criar:0,viagem_editar:0,viagem_status:0,viagem_deletar:0,doca_atrelar:0,caf_criar:0,caf_editar:0,caf_status_full:0,caf_deletar:0,caf_rua:0,caf_editar_num:0,importar:0,exportar:0,admin:0,pptx:0,pallet_gerir:0,pallet_deletar:0,pallet_inventario:0,pallet_horarios:0,pallet_auditoria:0,insumo_gerir:0,insumo_credito_debito:0,veiculos_gerir:0,esteira_gerir:0,assistente_ia:0},
-  fiscal_patio:   {viagem_criar:0,viagem_editar:0,viagem_status:0,viagem_deletar:0,doca_atrelar:1,caf_criar:0,caf_editar:0,caf_status_full:0,caf_deletar:0,caf_rua:0,caf_editar_num:0,importar:0,exportar:0,admin:0,pptx:0,pallet_gerir:0,pallet_deletar:0,pallet_inventario:0,pallet_horarios:0,pallet_auditoria:0,insumo_gerir:0,insumo_credito_debito:0,veiculos_gerir:0,esteira_gerir:0,assistente_ia:0},
-  cliente_amazon: {viagem_criar:0,viagem_editar:0,viagem_status:0,viagem_deletar:0,doca_atrelar:0,caf_criar:0,caf_editar:0,caf_status_full:0,caf_deletar:0,caf_rua:0,caf_editar_num:0,importar:0,exportar:0,admin:0,pptx:0,pallet_gerir:0,pallet_deletar:0,pallet_inventario:0,pallet_horarios:0,pallet_auditoria:0,insumo_gerir:0,insumo_credito_debito:0,veiculos_gerir:0,esteira_gerir:0,assistente_ia:0},
+  admin:          {viagem_criar:1,viagem_editar:1,viagem_status:1,viagem_deletar:1,doca_atrelar:1,caf_criar:1,caf_editar:1,caf_status_full:1,caf_deletar:1,caf_rua:1,caf_editar_num:1,importar:1,exportar:1,admin:1,pptx:1,pallet_gerir:1,pallet_deletar:1,pallet_inventario:1,pallet_horarios:1,pallet_auditoria:1,insumo_gerir:1,insumo_credito_debito:1,veiculos_gerir:1,esteira_gerir:1,assistente_ia:0,baixa_embarque:1},
+  supervisor:     {viagem_criar:1,viagem_editar:1,viagem_status:1,viagem_deletar:1,doca_atrelar:1,caf_criar:1,caf_editar:1,caf_status_full:1,caf_deletar:1,caf_rua:1,caf_editar_num:1,importar:1,exportar:1,admin:1,pptx:0,pallet_gerir:1,pallet_deletar:1,pallet_inventario:1,pallet_horarios:1,pallet_auditoria:1,insumo_gerir:1,insumo_credito_debito:0,veiculos_gerir:1,esteira_gerir:1,assistente_ia:0,baixa_embarque:1},
+  torre_controle: {viagem_criar:1,viagem_editar:1,viagem_status:1,viagem_deletar:0,doca_atrelar:1,caf_criar:0,caf_editar:0,caf_status_full:0,caf_deletar:0,caf_rua:0,caf_editar_num:0,importar:0,exportar:0,admin:0,pptx:0,pallet_gerir:1,pallet_deletar:0,pallet_inventario:0,pallet_horarios:1,pallet_auditoria:0,insumo_gerir:0,insumo_credito_debito:0,veiculos_gerir:1,esteira_gerir:0,assistente_ia:0,baixa_embarque:1},
+  doca:           {viagem_criar:0,viagem_editar:0,viagem_status:0,viagem_deletar:0,doca_atrelar:1,caf_criar:0,caf_editar:0,caf_status_full:0,caf_deletar:0,caf_rua:0,caf_editar_num:0,importar:0,exportar:0,admin:0,pptx:0,pallet_gerir:1,pallet_deletar:0,pallet_inventario:0,pallet_horarios:0,pallet_auditoria:1,insumo_gerir:0,insumo_credito_debito:0,veiculos_gerir:0,esteira_gerir:0,assistente_ia:0,baixa_embarque:0},
+  operador_caf:   {viagem_criar:0,viagem_editar:0,viagem_status:0,viagem_deletar:0,doca_atrelar:0,caf_criar:1,caf_editar:1,caf_status_full:0,caf_deletar:0,caf_rua:1,caf_editar_num:0,importar:0,exportar:0,admin:0,pptx:0,pallet_gerir:0,pallet_deletar:0,pallet_inventario:0,pallet_horarios:0,pallet_auditoria:0,insumo_gerir:0,insumo_credito_debito:0,veiculos_gerir:0,esteira_gerir:0,assistente_ia:0,baixa_embarque:0},
+  visualizador:   {viagem_criar:0,viagem_editar:0,viagem_status:0,viagem_deletar:0,doca_atrelar:0,caf_criar:0,caf_editar:0,caf_status_full:0,caf_deletar:0,caf_rua:0,caf_editar_num:0,importar:0,exportar:0,admin:0,pptx:0,pallet_gerir:0,pallet_deletar:0,pallet_inventario:0,pallet_horarios:0,pallet_auditoria:0,insumo_gerir:0,insumo_credito_debito:0,veiculos_gerir:0,esteira_gerir:0,assistente_ia:0,baixa_embarque:0},
+  lideranca:      {viagem_criar:0,viagem_editar:0,viagem_status:0,viagem_deletar:0,doca_atrelar:0,caf_criar:0,caf_editar:0,caf_status_full:0,caf_deletar:0,caf_rua:0,caf_editar_num:0,importar:0,exportar:0,admin:0,pptx:0,pallet_gerir:0,pallet_deletar:0,pallet_inventario:0,pallet_horarios:0,pallet_auditoria:0,insumo_gerir:1,insumo_credito_debito:1,veiculos_gerir:0,esteira_gerir:1,assistente_ia:0,baixa_embarque:0},
+  tv_publica:     {viagem_criar:0,viagem_editar:0,viagem_status:0,viagem_deletar:0,doca_atrelar:0,caf_criar:0,caf_editar:0,caf_status_full:0,caf_deletar:0,caf_rua:0,caf_editar_num:0,importar:0,exportar:0,admin:0,pptx:0,pallet_gerir:0,pallet_deletar:0,pallet_inventario:0,pallet_horarios:0,pallet_auditoria:0,insumo_gerir:0,insumo_credito_debito:0,veiculos_gerir:0,esteira_gerir:0,assistente_ia:0,baixa_embarque:0},
+  fiscal_patio:   {viagem_criar:0,viagem_editar:0,viagem_status:0,viagem_deletar:0,doca_atrelar:1,caf_criar:0,caf_editar:0,caf_status_full:0,caf_deletar:0,caf_rua:0,caf_editar_num:0,importar:0,exportar:0,admin:0,pptx:0,pallet_gerir:0,pallet_deletar:0,pallet_inventario:0,pallet_horarios:0,pallet_auditoria:0,insumo_gerir:0,insumo_credito_debito:0,veiculos_gerir:0,esteira_gerir:0,assistente_ia:0,baixa_embarque:0},
+  cliente_amazon: {viagem_criar:0,viagem_editar:0,viagem_status:0,viagem_deletar:0,doca_atrelar:0,caf_criar:0,caf_editar:0,caf_status_full:0,caf_deletar:0,caf_rua:0,caf_editar_num:0,importar:0,exportar:0,admin:0,pptx:0,pallet_gerir:0,pallet_deletar:0,pallet_inventario:0,pallet_horarios:0,pallet_auditoria:0,insumo_gerir:0,insumo_credito_debito:0,veiculos_gerir:0,esteira_gerir:0,assistente_ia:0,baixa_embarque:0},
 };
 
 const ABAS_BASE = {
@@ -2540,6 +2572,7 @@ const TODAS_PERMS = [
   {key:'veiculos_gerir',label:'Cadastro de Veículos: criar/editar/excluir'},
   {key:'esteira_gerir',label:'Esteiras: atribuir colaborador por esteira'},
   {key:'assistente_ia',label:'🤖 Aurora (Assistente IA): acesso ao balão de perguntas/criação de viagem'},
+  {key:'baixa_embarque',label:'📦 Baixa do embarque (rotas PCP): marcar macro de baú, conferir o CRON 23h50 e baixa manual'},
 ];
 
 const TODAS_ABAS = [
@@ -2732,11 +2765,18 @@ function validaPlaca(v){
   if(!p)return true;
   return /^[A-Z]{3}[0-9][A-Z0-9][0-9]{2}$/.test(p);
 }
-const APP_VERSION='v364';
+const APP_VERSION='v365';
 console.info(`TRK PCP 2026 ${APP_VERSION} — Total Express PCP Transferência`);
 
 // ── Changelog para o popup de "Novidades" — adicionar uma linha aqui a cada versão nova ──
 const CHANGELOG={
+  v365:[
+    '📦 Rotas PCP (teste de embarque): nova etapa "Baixa do embarque (AWBs)" na viagem — no lugar da baixa de cada CAF, a baixa é do embarque. A partir da chegada no cliente: "a macro de abertura de baú foi processada?" Sim → baixa automática. Não → fica para o CRON das 23h50 e, depois dele, alguém confere se o CRON baixou: baixou → concluído; não baixou → baixa manual pendente → "baixa manual feita". Tudo vai para o histórico, com "desfazer".',
+    '🚦 Faixa no topo do Painel: embarques PCP com o CRON a conferir ou baixa manual pendente (até alguém resolver, de qualquer dia) e sem verificação da macro de baú (de hoje a partir das 20h, mesmo SLA da CAF; de dias anteriores sempre). Selo no cartão de cada embarque PCP.',
+    '📊 Análise → Operação & Frota: "Teste de embarque (rotas PCP) — baixa das AWBs" por transportadora (automática, via CRON, manual, pendente, sem verificação).',
+    '🔐 Permissão nova "Baixa do embarque (PCP)": ligada para admin, supervisor e torre; dá para liberar para outros usuários no Admin.',
+    '⚙️ Precisa de uma coluna nova no banco (projetos A e B): alter table public.operacoes add column if not exists baixa_embarque jsonb; — até lá, a viagem mostra esse aviso. Egress: a coluna não entra na carga geral, só as viagens PCP buscam (+0,2% na carga).'
+  ],
   v364:[
     '🐛 Histórico: viagem criada (formulário, Prog. em Massa, Duplicar, Assistente, declínio) nascia com o histórico vazio — o app achava que era edição porque a viagem já estava na tela antes de salvar. Agora pergunta ao banco se a viagem já existe; "Operação criada", "Criado via Prog. em Massa" etc. voltam a ser gravados.',
     '🐛 Histórico: se a função do banco que grava o histórico falhar (não existir naquele projeto, sem permissão ou rede), a movimentação era perdida — em viagens, CAFs e Retorno de Pallets. Agora tem plano B: grava direto no histórico da linha, e avisa na tela se nem assim der certo. Se a função não existir no banco ativo, a sessão para de tentar e vai direto no plano B.',
@@ -3283,6 +3323,7 @@ function _opDoBanco(r){
     ocorr:r.ocorr||[],
     cafs:r.cafs||[],
     hist:null,
+    baixaEmb:r.baixa_embarque===undefined?undefined:(r.baixa_embarque||null), // só vem quando pedida (rotas PCP)
     updatedAt:r.updated_at||'',
     updatedBy:r.updated_by||'',
     motivoAtrasoSaida:r.motivo_atraso_saida||'',
@@ -3309,7 +3350,8 @@ async function loadFromSupabase(forceFullLoad=false){
       // ── SYNC DELTA: busca só o que mudou desde o último sync ──
       // Payload mínimo: ~1-5 KB vs ~1 MB do full load
       const since=new Date(_lastSyncAt-30000).toISOString(); // -30s de margem (tolera clock drift entre PCs)
-      const changed=await sbFetch(`${TABELA}?updated_at=gte.${encodeURIComponent(since)}&order=updated_at.asc&limit=500&select=${COLS_OP_SEM_HIST}`);
+      // baixa_embarque só vem nas viagens que mudaram (null nas não-PCP = poucos bytes) e só se a coluna existir
+      const changed=await sbFetch(`${TABELA}?updated_at=gte.${encodeURIComponent(since)}&order=updated_at.asc&limit=500&select=${COLS_OP_SEM_HIST}${_colBaixaEmb?',baixa_embarque':''}`);
       if(!Array.isArray(changed)||changed.length===0){
         _lastSyncAt=Date.now();
         return false; // nada mudou
@@ -3322,7 +3364,7 @@ async function loadFromSupabase(forceFullLoad=false){
         const mapped=mapOp(r);
         // Preserva o hist já carregado em memória (se essa viagem já teve o modal aberto
         // nesta sessão) — senão o sync delta reverteria pro sentinela "não carregado".
-        if(idx>=0){if(ops[idx].hist!==null)mapped.hist=ops[idx].hist;ops[idx]=mapped;}else{ops.push(mapped);}
+        if(idx>=0){if(ops[idx].hist!==null)mapped.hist=ops[idx].hist;if(mapped.baixaEmb===undefined)mapped.baixaEmb=ops[idx].baixaEmb;ops[idx]=mapped;}else{ops.push(mapped);}
         changed_count++;
       });
       // Verifica deleções (registros que sumiram) — só a cada 15 min
@@ -3348,6 +3390,7 @@ async function loadFromSupabase(forceFullLoad=false){
     const data=allData;
     if(Array.isArray(data)){
       ops=data.map(_opDoBanco);
+      await _carregarBaixasPCP(); // baixa do embarque só das viagens PCP (fora da carga geral = egress mínimo)
       const mx=ops.reduce((m,o)=>{const n=parseInt((o.id||'').replace('OP-',''));return isNaN(n)?m:Math.max(m,n);},seq);
       if(mx>seq)seq=mx;
       _lastSyncAt=Date.now();
@@ -4469,7 +4512,7 @@ function clrF(){['fRo','fSt','fTr','fTp','fData'].forEach(i=>{const e=document.g
 // a atualização das outras (ex: um erro no Report PCP não pode deixar o Painel travado
 // mostrando dado velho até o próximo F5).
 function render(){
-  const steps=[buildSels,renderKPIs,renderAlertasDados,renderPainel,renderList,renderListaPallets,renderProg,renderDayBanner];
+  const steps=[buildSels,renderKPIs,renderAlertasDados,renderAlertasBaixaEmb,renderPainel,renderList,renderListaPallets,renderProg,renderDayBanner];
   if(curPage==='analise')steps.push(renderAnalise);
   steps.forEach(fn=>{try{fn();}catch(e){console.error('render() falhou em',fn.name,e);}});
 }
@@ -4605,7 +4648,7 @@ function cardHTML(op){
       const otV=(otS!==null&&otC!==null)?Math.round((otS+otC)/2):(otS??otC);
       return otV!==null?`<span class="ab" style="background:${_otCor(otV)}22;color:${_otCor(otV)};border:1px solid ${_otCor(otV)}66">OT ${otV}%</span>`:'';
     })()}
-    ${_seloSemMotivo(op)}
+    ${_seloSemMotivo(op)}${_seloBaixaEmb(op)}
     ${tempoNoStatus(op)}
     ${_quickStatusBtns(op)}
   </div>`;
@@ -6257,7 +6300,7 @@ async function deletarCard(){
 function duplicarCard(){
   if(!editId)return;const op=ops.find(o=>o.id===editId);if(!op)return;
   closeModal();
-  const novo={...JSON.parse(JSON.stringify(op)),id:genId(),status:'PROG',realApres:'',realSaida:'',realChegFC:'',realDescarga:'',hist:[{t:ts(),txt:`[${currentUser?.nome||'Usuário'}] Duplicado de ${esc(op.id)}`}],updatedAt:new Date().toISOString(),updatedBy:currentUser?.nome||'Usuário'};
+  const novo={...JSON.parse(JSON.stringify(op)),id:genId(),status:'PROG',realApres:'',realSaida:'',realChegFC:'',realDescarga:'',baixaEmb:null,hist:[{t:ts(),txt:`[${currentUser?.nome||'Usuário'}] Duplicado de ${esc(op.id)}`}],updatedAt:new Date().toISOString(),updatedBy:currentUser?.nome||'Usuário'};
   editId=null;
   document.getElementById('mTitle').textContent='Nova Operação (duplicada)';
   document.getElementById('btnDeletar').style.display='none';
@@ -6445,6 +6488,7 @@ function buildForm(op){
   const dS=dMin(o.planSaida,o.realSaida),dC=dMin(o.planChegFC,o.realChegFC),dA=dMin(o.planApres,o.realApres),dDoc=dMin(o.realChegFC,o.realDescarga);
   document.getElementById('mBody').innerHTML=`
 ${o.id?_timelineViagemHTML(o):''}
+${o.id?_baixaEmbBoxHTML(o):''}
 <div class="sec" style="margin-top:0">📋 Identificação</div>
 <div class="fgrid c3">
   <div class="fg"><label>ID</label><input id="fId" value="${o.id}" placeholder="Auto" ${op&&op.id?'readonly':''}></div>
@@ -8913,6 +8957,10 @@ function renderAnalise(){
 <div class="an-card" data-sec="frota" data-pri="1" style="grid-column:1/-1">
   <h3>Transportadoras × Rotas — quem mais atua</h3>
   ${_renderTranspRotas(data)}
+</div>
+<div class="an-card" data-sec="frota" style="grid-column:1/-1">
+  <h3>Teste de embarque (rotas PCP) — baixa das AWBs</h3>
+  ${_renderBaixaEmbAnalise(data)}
 </div>
 <div class="an-card" data-wide="1" data-sec="frota">
   <h3>Volume por Transportadora</h3>
@@ -13551,7 +13599,7 @@ async function confirmarDuplicarDia(){
     const novo={...JSON.parse(JSON.stringify(op)),
       id:genId(),dataOp:destino,dataProg:hojeLocal(),
       status:'PROG',realApres:'',realSaida:'',realChegFC:'',realDescarga:'',
-      cafs:[],hist:[{t:ts(),txt:`[${who}] Duplicado de ${esc(op.id)} (${fmtD(origem)})`}],
+      cafs:[],hist:[{t:ts(),txt:`[${who}] Duplicado de ${esc(op.id)} (${fmtD(origem)})`}],baixaEmb:null,
       updatedAt:new Date().toISOString(),updatedBy:who
     };
     ops.push(novo);
@@ -13741,6 +13789,164 @@ function _seloSemMotivo(op){
   if(a.saida===null&&a.chegada===null)return'';
   const txt=[a.saida!==null?'saída':'',a.chegada!==null?'chegada':''].filter(Boolean).join(' e ');
   return `<span class="ab ab-motivo" title="Atraso de ${txt} acima de 30min sem motivo — abra a viagem e preencha">✎ sem motivo (${txt})</span>`;
+}
+
+// ══════════════════════════════════════════════════════════════════
+// BAIXA DO EMBARQUE — rotas PCP_ (teste de embarque)
+// Nas rotas PCP_ a baixa das AWBs é por EMBARQUE (a viagem), no lugar da baixa de cada CAF. Fluxo:
+//   chegada no cliente / encerramento → a macro de abertura de baú foi processada?
+//     SIM → baixa automática nas AWBs (fim)
+//     NÃO → o CRON das 23h50 faz a baixa (contingência) → depois das 23h50 alguém CONFERE se baixou:
+//           baixou → fim · não baixou → baixa manual pendente → baixa manual feita → fim
+// Guardado em operacoes.baixa_embarque (jsonb): {m:'S'|'N',mEm,mPor, c:'OK'|'FALHOU',cEm,cPor, b:'OK',bEm,bPor}.
+// Egress: a coluna NÃO vem na carga normal das viagens — só as viagens PCP buscam ela (≈1 por dia);
+// nas sincronizações seguintes ela vem só nas viagens que mudaram.
+// Quem marca: permissão 'baixa_embarque' (admin, supervisor e torre; liberável por usuário no Admin).
+let _colBaixaEmb=null; // null = ainda não sabe · true = coluna existe · false = falta rodar o SQL no banco
+const SQL_BAIXA_EMB='alter table public.operacoes add column if not exists baixa_embarque jsonb;';
+const _ehRotaPCP=op=>/^PCP_/i.test(op?.rota||'');
+// Busca a baixa do embarque das viagens PCP carregadas (só id + baixa → poucos bytes).
+async function _carregarBaixasPCP(){
+  if(!supabaseOK)return;
+  const cutoff=new Date();cutoff.setDate(cutoff.getDate()-90);
+  try{
+    const r=await sbFetch(`${TABELA}?rota=like.PCP*&data_op=gte.${dateLocal(cutoff)}&select=id,baixa_embarque`);
+    _colBaixaEmb=true;
+    const m={};(r||[]).forEach(x=>{m[x.id]=x.baixa_embarque||null;});
+    ops.forEach(o=>{if(Object.prototype.hasOwnProperty.call(m,o.id))o.baixaEmb=m[o.id];});
+  }catch(e){
+    if(/baixa_embarque|42703/.test(e.message||''))_colBaixaEmb=false;
+    else console.warn('_carregarBaixasPCP:',e);
+  }
+}
+// Primeiro CRON (23h50) a partir de um horário de referência.
+function _cronDe(ref){
+  const d=ref?new Date(ref):null;if(!d||isNaN(d))return null;
+  const c=new Date(d);c.setHours(23,50,0,0);
+  if(d>c)c.setDate(c.getDate()+1);
+  return c;
+}
+const _bxeHora=iso=>{const d=iso?new Date(iso):null;return d&&!isNaN(d)?d.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).replace(',',''):'';};
+// Situação da baixa do embarque. null = não é rota PCP ou ainda não chegou no cliente.
+function _baixaEmbSituacao(op){
+  if(!_ehRotaPCP(op)||!['AGUDESC','FIN'].includes(op.status))return null;
+  const b=op.baixaEmb||{};
+  if(b.b==='OK')return{k:'manual',lb:'Baixa manual feita',fim:true};
+  if(b.m==='S')return{k:'auto',lb:'Baixa automática (macro de baú)',fim:true};
+  if(b.m==='N'){
+    if(b.c==='OK')return{k:'cronok',lb:'Baixa via CRON confirmada',fim:true};
+    if(b.c==='FALHOU')return{k:'manualpend',lb:'CRON não baixou — fazer baixa manual',alerta:true};
+    const cron=_cronDe(String(op.realDescarga||'').length>5?op.realDescarga:b.mEm);
+    if(cron&&new Date()<cron)return{k:'aguarda',lb:`Aguardando CRON ${cron.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})} 23h50`,cron};
+    return{k:'conferir',lb:'Conferir se o CRON baixou',alerta:true,cron};
+  }
+  return{k:'semverif',lb:'Macro de baú não verificada',pend:true};
+}
+// Grava uma ação da baixa do embarque (lê o valor atual do banco, aplica só esta ação e grava só essa coluna —
+// um formulário aberto em outro aparelho não apaga a marcação ao salvar).
+async function _baixaEmbMarcar(opId,acao){
+  if(!hasPerm('baixa_embarque')){showToast('⛔ Sem permissão para a baixa do embarque','err');return;}
+  if(!supabaseOK){showToast('⚠ Sem conexão com o banco — tente de novo quando voltar','err');return;}
+  if(_colBaixaEmb===false){showToast('⚠ Falta atualizar o banco para usar a baixa do embarque (veja o aviso na viagem)','err');return;}
+  const op=ops.find(o=>o.id===opId);if(!op)return;
+  if(acao==='desfazer'&&!confirm('Reabrir a baixa deste embarque? As marcações serão desfeitas (fica registrado no histórico).'))return;
+  if(acao==='cronFalhou'&&!confirm('Confirmar que o CRON NÃO fez a baixa das AWBs? O embarque fica com baixa manual pendente.'))return;
+  if(!_iniciarTrava('bxe-'+opId))return;
+  try{
+    const r=await sbFetch(`${TABELA}?id=eq.${encodeURIComponent(opId)}&select=baixa_embarque`);
+    if(!Array.isArray(r)||!r.length){showToast('⚠ Viagem não encontrada no banco','err');return;}
+    _colBaixaEmb=true;
+    const atual=r[0].baixa_embarque||{};
+    const who=currentUser?.nome||'Sistema',agora=new Date().toISOString();
+    const A={
+      macroSim:[{m:'S',mEm:agora,mPor:who},'macro de abertura de baú processada → baixa automática nas AWBs'],
+      macroNao:[{m:'N',mEm:agora,mPor:who},'macro de abertura de baú NÃO processada → baixa fica para o CRON das 23h50'],
+      cronOk:[{c:'OK',cEm:agora,cPor:who},'conferido: o CRON fez a baixa das AWBs'],
+      cronFalhou:[{c:'FALHOU',cEm:agora,cPor:who},'conferido: o CRON NÃO fez a baixa das AWBs — baixa manual pendente'],
+      manualOk:[{b:'OK',bEm:agora,bPor:who},'baixa manual das AWBs feita'],
+      desfazer:[null,'baixa do embarque reaberta (marcações desfeitas)']
+    }[acao];
+    if(!A)return;
+    const novo=acao==='desfazer'?null:{...atual,...A[0]};
+    await sbUpdate(TABELA,opId,{baixa_embarque:novo,updated_at:agora,updated_by:who});
+    op.baixaEmb=novo;op.updatedAt=agora;op.updatedBy=who;
+    await addHist(op,`[${who}] Baixa do embarque: ${A[1]}`);
+    _publishAbly('ops_update',{id:opId,status:op.status,action:'update'});
+    const box=document.getElementById('baixaEmbBox');if(box&&editId===opId)box.outerHTML=_baixaEmbBoxHTML(op);
+    render();
+    showToast('✅ Baixa do embarque: '+A[1],'ok');
+  }catch(e){
+    if(/baixa_embarque|42703|PGRST204/.test(e.message||'')){_colBaixaEmb=false;showToast('⚠ Falta atualizar o banco para usar a baixa do embarque (veja o aviso na viagem)','err');}
+    else{console.error('_baixaEmbMarcar:',e);showToast('❌ Não consegui gravar a baixa do embarque','err');}
+  }finally{_liberarTrava('bxe-'+opId);}
+}
+// Bloco "Baixa do embarque (AWBs)" no formulário da viagem — só rotas PCP_.
+function _baixaEmbBoxHTML(op){
+  if(!op||!_ehRotaPCP(op))return'';
+  const tit='<div class="bxe-tit">📦 Baixa do embarque (AWBs)</div>';
+  if(_colBaixaEmb===false)return`<div id="baixaEmbBox" class="bxe bxe-aviso">${tit}<p>Falta atualizar o banco para usar este recurso. No Supabase (projetos A e B), em SQL Editor, rode:</p><code>${esc(SQL_BAIXA_EMB)}</code></div>`;
+  const s=_baixaEmbSituacao(op);
+  if(!s)return`<div id="baixaEmbBox" class="bxe">${tit}<p>Disponível a partir da chegada no cliente (Aguardando Descarga).</p></div>`;
+  const b=op.baixaEmb||{},pode=hasPerm('baixa_embarque');
+  const bt=(acao,txt,cls)=>pode?`<button type="button" class="bxe-bt ${cls||''}" onclick="_baixaEmbMarcar('${esc(op.id)}','${acao}')">${txt}</button>`:'';
+  const linhas=[
+    b.m?`Macro de baú: <b>${b.m==='S'?'processada':'não processada'}</b> — ${esc(b.mPor||'')} ${_bxeHora(b.mEm)}`:'',
+    b.c?`CRON: <b>${b.c==='OK'?'baixou':'não baixou'}</b> — conferido por ${esc(b.cPor||'')} ${_bxeHora(b.cEm)}`:'',
+    b.b?`Baixa manual feita — ${esc(b.bPor||'')} ${_bxeHora(b.bEm)}`:''
+  ].filter(Boolean).map(t=>`<div class="bxe-l">${t}</div>`).join('');
+  let acoes='';
+  if(s.k==='semverif')acoes=`<div class="bxe-q">A macro de abertura de baú foi processada?</div>${bt('macroSim','Sim — baixa automática','ok')}${bt('macroNao','Não — fica para o CRON 23h50','al')}`;
+  else if(s.k==='aguarda')acoes=`<div class="bxe-q">Depois das 23h50, confira se o CRON baixou as AWBs.</div>${bt('cronOk','CRON baixou ✓','ok')}${bt('cronFalhou','CRON não baixou ✗','cr')}`;
+  else if(s.k==='conferir')acoes=`<div class="bxe-q">O CRON das 23h50 já rodou. Ele fez a baixa das AWBs?</div>${bt('cronOk','Sim, baixou ✓','ok')}${bt('cronFalhou','Não baixou ✗','cr')}`;
+  else if(s.k==='manualpend')acoes=`<div class="bxe-q">Faça a baixa manual das AWBs no sistema e marque aqui.</div>${bt('manualOk','Baixa manual feita ✓','ok')}`;
+  if((b.m||b.c||b.b)&&pode)acoes+=`<button type="button" class="bxe-desf" onclick="_baixaEmbMarcar('${esc(op.id)}','desfazer')">desfazer</button>`;
+  if(!pode&&!s.fim)acoes+=`<div class="bxe-q">Só quem tem a permissão "Baixa do embarque (PCP)" marca esta etapa.</div>`;
+  return`<div id="baixaEmbBox" class="bxe bxe-${s.k}">${tit}<div class="bxe-st"><span class="bxe-pill">${esc(s.lb)}</span></div>${linhas}<div class="bxe-acoes">${acoes}</div></div>`;
+}
+// Selo no cartão do Painel (rotas PCP_).
+function _seloBaixaEmb(op){
+  if(_colBaixaEmb===false)return''; // banco ainda sem a coluna: o aviso fica só dentro da viagem
+  const s=_baixaEmbSituacao(op);if(!s)return'';
+  if(s.fim)return`<span class="ab ab-bxe ok" title="${esc(s.lb)}">✓ baixa ${s.k==='auto'?'automática':s.k==='cronok'?'via CRON':'manual'}</span>`;
+  if(s.k==='semverif'&&op.status!=='FIN')return`<span class="ab ab-bxe" title="Ao encerrar, verificar se a macro de abertura de baú foi processada">📦 verificar macro de baú</span>`;
+  return`<span class="ab ab-bxe ${s.alerta?'cr':''}" title="Baixa do embarque (AWBs)">📦 ${esc(s.lb)}</span>`;
+}
+let _alertasBxeAberto=false;
+// Faixa no topo do Painel: embarques PCP com a baixa pendente.
+// Sempre: "conferir se o CRON baixou" e "baixa manual pendente" (de qualquer dia, até alguém resolver).
+// Sem verificação da macro de baú: de dias anteriores sempre (SLA vencido); de hoje, a partir das 20h (mesmo SLA da
+// baixa de CAF).
+function renderAlertasBaixaEmb(){
+  const el=document.getElementById('alertasBaixaEmb');if(!el)return;
+  if(_colBaixaEmb===false||(!hasPerm('baixa_embarque')&&!hasPerm('viagem_status'))){el.innerHTML='';return;}
+  const hoje=hojeLocal(),depois20h=new Date().getHours()>=20;
+  // sem verificação: viagens de dias anteriores (SLA já venceu) sempre; as de hoje só a partir das 20h
+  const itens=ops.filter(_ehRotaPCP).map(o=>({o,s:_baixaEmbSituacao(o)})).filter(({o,s})=>s&&(s.alerta||(s.k==='semverif'&&(o.dataOp<hoje||(o.dataOp===hoje&&depois20h)))));
+  if(!itens.length){el.innerHTML='';return;}
+  const nAl=itens.filter(x=>x.s.alerta).length,nSv=itens.length-nAl;
+  const resumo=[nAl?`${nAl} embarque${nAl>1?'s':''} PCP com baixa do CRON a conferir/pendente`:'',nSv?`${nSv} sem verificação da macro de baú (SLA 23:59)`:''].filter(Boolean).join(' · ');
+  el.innerHTML=`<div class="adq bxe-faixa${nAl?' cr':''}">
+    <button class="adq-head" onclick="_alertasBxeAberto=!_alertasBxeAberto;renderAlertasBaixaEmb()"><span>📦 Baixa do embarque: ${resumo}</span><b>${_alertasBxeAberto?'fechar ▴':'ver ▾'}</b></button>
+    ${_alertasBxeAberto?`<div class="adq-body">${itens.map(({o,s})=>`<div class="adq-item" onclick="openEdit('${esc(o.id)}')"><b>${esc(o.codigoCurto||o.id)}</b><span>${esc(o.rota)} · ${esc(o.transp||'—')} · ${fmtD(o.dataOp)}</span><small>${esc(s.lb)}</small></div>`).join('')}</div>`:''}
+  </div>`;
+}
+// Análise: como os embarques PCP estão sendo baixados, por transportadora (só os que já passaram da chegada no cliente).
+function _renderBaixaEmbAnalise(data){
+  const lista=data.filter(o=>_ehRotaPCP(o)&&['AGUDESC','FIN'].includes(o.status));
+  if(_colBaixaEmb===false)return'<p style="color:var(--t3);padding:12px">Falta atualizar o banco (coluna baixa_embarque) para acompanhar a baixa dos embarques PCP.</p>';
+  if(!lista.length)return'<p style="color:var(--t3);text-align:center;padding:16px">Nenhum embarque PCP encerrado no período.</p>';
+  const grupos={};
+  lista.forEach(o=>{const t=o.transp||'—',s=_baixaEmbSituacao(o);const g=grupos[t]=grupos[t]||{n:0,auto:0,cron:0,manual:0,pend:0,sem:0};g.n++;
+    if(s.k==='auto')g.auto++;else if(s.k==='cronok')g.cron++;else if(s.k==='manual')g.manual++;else if(s.k==='semverif')g.sem++;else g.pend++;});
+  const tot=Object.values(grupos).reduce((a,g)=>{Object.keys(g).forEach(k=>a[k]=(a[k]||0)+g[k]);return a;},{});
+  const pct=(a,b)=>b?Math.round(a/b*100)+'%':'—';
+  const linha=(nome,g,neg)=>`<tr${neg?' style="font-weight:800"':''}><td>${neg?'Total':_fichaLink('transp',nome)}</td><td class="mono" style="text-align:center">${g.n}</td>
+    <td class="mono" style="text-align:center;color:var(--green)">${g.auto} <small>(${pct(g.auto,g.n)})</small></td><td class="mono" style="text-align:center">${g.cron}</td>
+    <td class="mono" style="text-align:center">${g.manual}</td><td class="mono" style="text-align:center;color:${g.pend?'var(--red)':'inherit'}">${g.pend}</td><td class="mono" style="text-align:center;color:${g.sem?'#d97706':'inherit'}">${g.sem}</td></tr>`;
+  return`<p style="font-size:.72rem;color:var(--t2);margin-bottom:10px">Baixa automática = macro de abertura de baú processada. Via CRON = macro não processada e o CRON das 23h50 baixou. Manual = o CRON não baixou e a baixa foi feita à mão.</p>
+  <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:.74rem">
+    <thead><tr><th style="text-align:left">Transportadora</th><th>Embarques</th><th>Baixa automática</th><th>Via CRON</th><th>Manual</th><th>Pendente</th><th>Sem verificação</th></tr></thead>
+    <tbody>${Object.entries(grupos).sort((a,b)=>b[1].n-a[1].n).map(([n,g])=>linha(n,g)).join('')}${linha('',tot,true)}</tbody></table></div>`;
 }
 
 // Viagens que provavelmente alguém esqueceu de atualizar:
